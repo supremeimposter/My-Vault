@@ -46,13 +46,13 @@ A_{1} =
 b_{1} & a_{12} & a_{13} \\
 b_{2} & a_{22} & a_{23} \\
 b_{3} & a_{32} & a_{23}
-\end{bmatrix} \\;
+\end{bmatrix} \\ \\
 A_{2} = 
 \begin{bmatrix} 
 a_{11} & b_{1} & a_{13} \\
 a_{21} & b_{2} & a_{23} \\
 a_{31} & b_{3} & a_{23}
-\end{bmatrix} \\;
+\end{bmatrix} \\ \\
 A_{3} = 
 \begin{bmatrix} 
 a_{11} & a_{12} & b_{1} \\

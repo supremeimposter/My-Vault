@@ -51,20 +51,78 @@ $$
 
 - Co-prime numbers are those numbers whose GCD is 1.
 
+![[Guidelines to GATE-CS-1796907725123.webp]]
+
 ## Guidelines to Algorithms
 
+### Asymptotic Analysis
 
 ![[Guidelines to GATE-CS-1755104891568.webp]]
-
 
 
 > [!NOTE] Comparison of asymptotic functions
 ![[Guidelines to GATE-CS-1755107390202.webp]]
 
+![[Guidelines to GATE-CS-1796909803646.webp]]
 
+- after taking log on two functions, we have these cases only.
+
+![[Guidelines to GATE-CS-1796908012897.webp|log function is order preserving and we cannot say asymptotically what might be the case in case of equal values after taking logarithms]]
+
+![[Guidelines to GATE-CS-1796907725123.webp]]
+
+- For the three big functions, for some $c \gt 0$ , it has to hold, but for two small functions, it has to hold for every $c \gt 0$.
+
+![[Guidelines to GATE-CS-1796911999345.webp]]
+
+![[Guidelines to GATE-CS-1796923238662.webp]]
+
+- If bases are same, try to compare powers.
 - Look carefully if they are asking for asymptotic analysis or just simply solve a recurrence relation. If there is no $\theta, \mathcal{O}, \mathcal{\Omega}$ then get the exact value of the recurrence relation.
+- Beware when non-asymptotic comparsions are given (the ones without the notations but just plain relative and equality operators).
+- Do not forget $\frac{1}{n}, \frac{1}{n^2}$ because they are also positive functions.
+
+### Recurrence Relations
+
 - In case of doubts in solving the recurrence relations, just substitute some values and look for the pattern if it clears.
 
+![[Guidelines to GATE-CS-1796997767653.webp]]
+
+![[Guidelines to GATE-CS-1796997777530.webp]]
+
+![[Guidelines to GATE-CS-1796997139071.webp]]
+
+- Where there are recurrence relations with multiple divisions of different factors, use the [[Tree Method|tree]] method instead.
+
+![[Guidelines to GATE-CS-1796997884573.webp]]
+![[Guidelines to GATE-CS-1796997819045.webp]]
+![[Guidelines to GATE-CS-1796997867514.webp]]
+
+- If cost function is not $n$, then work done at each nodes can be summated as well.
+
+![[Guidelines to GATE-CS-1796998576729.webp]]
+
+- Even without using the tree, it can solved by simply deducing like below,
+
+![[Guidelines to GATE-CS-1796998741437.webp]]
+
+![[Guidelines to GATE-CS-1797001101985.webp]]
+![[Guidelines to GATE-CS-1797001090999.webp]]
+
+
+![[Guidelines to GATE-CS-1797001062863.webp]]
+
+![[Guidelines to GATE-CS-1797008794070.webp]]
+
+- polynomial comparsion can be used with transitivity (trick)
+- If polynomial comparison can be made, then generalized and extended master's theorem can be used.
+
+![[Guidelines to GATE-CS-1797006258845.webp|Still change of variables can be used to make it to a desired format to solve by substitution to evaluate to exact value]]
+
+
+![[Guidelines to GATE-CS-1797078226826.webp]]
+
+![[Guidelines to GATE-CS-1797078742692.webp]]
 
 
 ---
@@ -522,40 +580,195 @@ $$
 
 - If a particular instruction is not possible in a processor (machine), then a program can be written as a sequence of primitive instructions from the instruction set that the processor can perform i.e. multiplication written as a series of addition.
 
+![[Guidelines to GATE-CS-1797228749990.webp]]
+
 - When there is no information on whether the memory is word or byte-addressable, byte-addressable is considered, eventhough if there is an information on word length.
 - A memory is word-addressable, only if the word, "word-addressable" is mentioned.
 
-![[Guidelines to GATE-CS-20241101163421493.webp]]
+![[Guidelines to GATE-CS-20241101163421493.webp|there is no information on addressability of main memory in this question]]
 
-- CPU does not care whether the memory is byte or word-addressable. If a CPU is a 32-bit processor (word length is 32 bits), then it processes 32 bits in one go.
-- 
+![[Guidelines to GATE-CS-1797499430493.webp]]
+
+- CPU does not care whether the memory is byte or word-addressable. If a CPU is a 32-bit processor (word length is 32 bits), then it processes 32 bits in one go as a unit of data.
+- CPU only generates the address, decoded by an address decoder.
+
 - k-bit addressing = k-bits are required to uniquely identity each address.
 - p-bit addressable = every p-bits has an address.
 
+![[Guidelines to GATE-CS-1797411787345.webp]]
+
+![[Guidelines to GATE-CS-1797412118618.webp]]
+![[Guidelines to GATE-CS-1797412128591.webp]]
+
+![[Guidelines to GATE-CS-1797412227504.webp]]
+
+![[Guidelines to GATE-CS-1797413489216.webp]]
+
 ![[Guidelines to GATE-CS-20241030134650714.webp]]
 
+![[Guidelines to GATE-CS-1797249972384.webp]]
+
+- Endianness is a concept of CPU and needs a byte addressable memory (CPU can be word-addressable) and only for primitive data types of multi-bytes.
+
 ![[Main Memory-20240318115331778.webp]]
+
+![[Guidelines to GATE-CS-1797412332564.webp]]
+
+![[Guidelines to GATE-CS-1797412359454.webp]]
+
+![[Guidelines to GATE-CS-1797412718062.webp]]
+
+- read enable input is also called as output enable.
 
 - Be careful with the notation of the pins.
 
 ![[Guidelines to GATE-CS-20241030193532252.webp]]
 
-- INC/DEC operations, the only type of data manipulation instructions that do not affect the carry flags. All the other data manipulation instructions affect all the flags.
-- For SUB, carry flag acts as borrow flag.
-- CMP internally does non-destructive SUB.
-- Be careful with arithmetic shifts.
-- to avoid confusion, perform shift and rotate operations step by step.
+![[Guidelines to GATE-CS-1797413100043.webp]]
 
-- In CISC (mem-mem arch), the operands are brought to registers and the computations are performed. But the instructions include only memory addresses.
+![[Guidelines to GATE-CS-1797417488503.webp]]
 
-- memory to memory data transfer instructions are not possible.
+![[Guidelines to GATE-CS-1797417607517.webp]]
 
-![[Guidelines to GATE-CS-20241102191425658.webp|notation for control signals]]
+In interleaved memory organization, 
+- consecutive words are stored in consecutive memory modules in low order interleaving.
+- consecutive words are stored within the module in high order interleaving.
 
+- Number of memory banks = number of vertical chips. Horizontal chips are not counted separately, since horizontally the cells are added and considered as one cell / memory address.
+
+![[Guidelines to GATE-CS-1797432048122.webp|Number of banks = number of vertical levels]]
+
+![[Guidelines to GATE-CS-1797412254079.webp]]
+
+![[Guidelines to GATE-CS-1797435348154.webp]]
+
+![[Guidelines to GATE-CS-1797435594305.webp]]
+![[Guidelines to GATE-CS-1797435612407.webp]]
+
+![[Guidelines to GATE-CS-1797435703000.webp]]
+
+![[Guidelines to GATE-CS-1797435775807.webp]]
+
+![[Guidelines to GATE-CS-1797435878171.webp]]
+
+![[Guidelines to GATE-CS-1797436010759.webp]]
+![[Guidelines to GATE-CS-1797436375529.webp]]
+
+- Refer the [[Registers and Status Flags in CPU#Status Flags|6 flags]].
+
+![[Guidelines to GATE-CS-1797437034841.webp]]
+
+![[Guidelines to GATE-CS-1797487141457.webp]]
+
+![[Guidelines to GATE-CS-1797487716699.webp]]
+
+![[Guidelines to GATE-CS-1797487912357.webp]]
+
+![[Guidelines to GATE-CS-1797488536271.webp]]
+
+- stack based ISA uses its own separate stack from main memory for operations, not the stack from a running process.
+
+![[Guidelines to GATE-CS-1797488940238.webp]]
+
+![[Guidelines to GATE-CS-1797489193163.webp]]
+![[Guidelines to GATE-CS-1797494042271.webp]]
+
+
+![[Guidelines to GATE-CS-1797494156577.webp]]
+
+
+![[Guidelines to GATE-CS-1797494235418.webp|Memory-Memory ISA]]
+
+![[Guidelines to GATE-CS-1797494320090.webp]]
+
+![[Guidelines to GATE-CS-1797494426970.webp]]
+
+![[Guidelines to GATE-CS-1797494613420.webp]]
+
+![[Guidelines to GATE-CS-1797495135168.webp]]
+![[Guidelines to GATE-CS-1797495229676.webp]]
+
+![[Guidelines to GATE-CS-1797495062407.webp]]
+![[Guidelines to GATE-CS-1797495191582.webp]]
+
+
+![[Guidelines to GATE-CS-1797497262212.webp]]
+
+![[Guidelines to GATE-CS-1797497474931.webp]]
+![[Guidelines to GATE-CS-1797497495053.webp]]
+
+![[Guidelines to GATE-CS-1797498189447.webp]]
+
+![[Guidelines to GATE-CS-1797499569308.webp]]
+
+![[Guidelines to GATE-CS-1797499725827.webp]]
+
+![[Guidelines to GATE-CS-1797500120305.webp]]
+
+![[Guidelines to GATE-CS-1797500447304.webp|Quick verification with "number of encodings" method]]
+
+![[Guidelines to GATE-CS-1797502089038.webp]]
+
+![[Guidelines to GATE-CS-1797501018979.webp]]
+![[Guidelines to GATE-CS-1797501026640.webp]]
 
 - If the instruction size is larger than word size, then first fetch and decode the opcode and then again fetch the remaining part of the instruction and decode. The **opcode** tells how many addresses (operands) are needed form the instruction set.
 
+
+![[Guidelines to GATE-CS-1797502563519.webp]]
+![[Guidelines to GATE-CS-1797502587939.webp]]
+
+- direct 'memory to memory' data transfer instructions are not possible.
+
+![[Guidelines to GATE-CS-1797510770992.webp]]
+
+- logical operations are applied bitwise.
+
+![[Guidelines to GATE-CS-20241102191425658.webp|notation for control signals]]
+
+![[Guidelines to GATE-CS-1797512802710.webp]]
+
+![[Guidelines to GATE-CS-1797513360266.webp]]
+![[Guidelines to GATE-CS-1797517482509.webp]]
+
+![[Guidelines to GATE-CS-1797521536460.webp]]
+
+![[Guidelines to GATE-CS-1797513328171.webp|CMP internally does non-destructive SUB]]
+
+- Be careful with arithmetic shifts.
+- to avoid confusion, perform shift and rotate operations step by step.
+
+![[Guidelines to GATE-CS-1797514076118.webp]]
+
+![[Guidelines to GATE-CS-1797514578353.webp]]
+![[Guidelines to GATE-CS-1797514587983.webp]]
+
+- take examples for operations on signed or unsigned data to figure out which shift works.
+
+![[Guidelines to GATE-CS-1797515562868.webp|division by 2]]
+
+![[Guidelines to GATE-CS-1797515833115.webp]]
+
+![[Guidelines to GATE-CS-1797515939178.webp]]
+
+- With rotate operatoins, we do not worry about sign bit.
+- both shift and rotate operations affect the carry flag. In rotate without carry, CF is still affected without rotating through it.
+
+![[Guidelines to GATE-CS-1797516313686.webp]]
+
+![[Guidelines to GATE-CS-1797516412437.webp]]
+
+![[Guidelines to GATE-CS-1797517010748.webp]]
+
+![[Guidelines to GATE-CS-1797517162814.webp|how PC is updated in unconditional jump]]
+
+![[Guidelines to GATE-CS-1797517306861.webp]]
+![[Guidelines to GATE-CS-1797517332536.webp]]
+
+
 - If a data path is given, look at it carefully and see how data travels through the data path. The same route cannot be used in the same cycle.
+
+![[Guidelines to GATE-CS-1797529230041.webp]]
 
 - If the question asks for if there is any hazard, just draw the cycle diagram of normal pipeline execution and see if any problem exists. Don't overdo the problem.
 - Don't assume split phase by default. By default implementation is not split phase (the other one).
@@ -569,22 +782,81 @@ $$
 
 ## Guidelines to Operating Systems
 
+### Process, Threads, Modes
+
+- A process is a running program.
+
+![[Guidelines to GATE-CS-1797140726890.webp]]
+
+- Process control Block is a data structure.
+
+![[Guidelines to GATE-CS-1797145302343.webp]]
+
+![[Guidelines to GATE-CS-1797145426411.webp]]
+
+- How to create a process?
+	- Create space in the memory - `fork`
+	- Load in the memory - `exec`
+
+- `pid = 0` if a process is a child process
+- `pid` is non-zero if a process is a parent process
+
+![[Guidelines to GATE-CS-1797146843820.webp|fork-exec pair]]
+
 - unwind the code in loops to understand fork execution and draw process graphs.
 - wait() waits until the child process finishes before going for the statement below wait().
 
 ![[Guidelines to GATE-CS-20241024101745436.webp]]
 
+![[Guidelines to GATE-CS-1797153328524.webp]]
+
+![[Guidelines to GATE-CS-1797163351523.webp]]
+
+![[Guidelines to GATE-CS-1797163393956.webp]]
+
 ![[Guidelines to GATE-CS-20241023135857439.webp]]
 ![[Guidelines to GATE-CS-20241023140150769.webp]]
+
+![[Guidelines to GATE-CS-1797165067562.webp]]
+
+![[Guidelines to GATE-CS-1797163596600.webp]]
 
 ![[Guidelines to GATE-CS-20241023153705018.webp]]
 ![[Guidelines to GATE-CS-20241023153711796.webp]]
 ![[Guidelines to GATE-CS-20241023154337350.webp]]
 
-- Transparent context here - working without their knowledge.
-![[Guidelines to GATE-CS-20241023165744711.webp]]
+- Kernel knows about kernel level threads, but user level threads are nothing but processes to kernels.
+
+![[Guidelines to GATE-CS-1797167240438.webp]]
+![[Guidelines to GATE-CS-1797165610897.webp]]
+
+![[Guidelines to GATE-CS-1797168639525.webp]]
+
+![[Guidelines to GATE-CS-20241023165744711.webp|the context of "Transparent" here is working without their knowledge.]]
+
+- In multithreading, the number of user level threads mapped onto kernel level threads are either equal or greater than the kernel level threads. There is NO **one to many** modeling or ULT to KLT, only one-one, many-one, many-many.
+
+- Every process has user level stack and kernel level stack, because of use during two different modes, and both stacks are at different address spaces and different pages.
+
+![[Guidelines to GATE-CS-1797170308271.webp]]
+
+![[Guidelines to GATE-CS-1797178077330.webp]]
+
+![[Guidelines to GATE-CS-1797175456954.webp]]
+![[Guidelines to GATE-CS-1797175467785.webp]]
+
+
+![[Guidelines to GATE-CS-1797175441744.webp]]
+
+
+![[OS PYQs-1797176695103.webp|https://gateoverflow.in/1215/gate-cse-2007-question-17?show=331791#c331791]]
+
+![[Guidelines to GATE-CS-1797176758583.webp]]
+
+### Process Scheduling
 
 - Any transaction between states is using a system call.
+
 
 ![[Guidelines to GATE-CS-20241024090159841.webp]]
 
@@ -601,14 +873,31 @@ $$
 
 - When a process is waiting for I/O, it is in waiting state, after I/O is over, it goes to the ready queue. It cannot quickly enter the running queue as other process might be running.
 - Like transactions, the order of execution of instruction in each of the process will never change.
-- Critical section problems questions are about checking whether the given code is satisfying the requirements or not, so check all the possible inputs for uninitialized shared variables.
+
+### Process Synchronization
+
+![[Guidelines to GATE-CS-1797318201601.webp]]
+
+![[Guidelines to GATE-CS-1797328521949.webp|systematic way to check for critical section]]
+
+- Critical section problems questions are about checking whether the given code is satisfying the requirements or not, so **check all the possible inputs** for uninitialized shared variables.
 - Look for semicolon at the end of while loops in critical section problems. 
 - Initial setup of Bounded waiting is one process is in CS and one more process is in waiting area. Because this is essential to prove that the same process does not re-enter immediately while there are process waiting in the entry section. If there are no processes in the waiting area, then it can enter the CS.
+
+![[Guidelines to GATE-CS-1797329549242.webp]]
+
+- Even if there is no deadlock, progress might not be satisfied because progress depends on two conditions, but if progress is satisfied, then it is dead-lock free.
+
+- In peterson's solution, whoever updates the 'favoured' at last, it lets the other person enter, preventing the deadlock.
+
+![[Guidelines to GATE-CS-1797341454061.webp]]
 
 - In a single processor system, processes cannot be parallely (overlapped) executed in concurrent execution, they can only be interleaved.
 - In a multi-processor system, processes can be overlapped in concurrent execution as there are many processors. 
 
 - waiting area is just one line of code in atomic instructions. So more than one process cannot be in waiting area.
+
+![[Guidelines to GATE-CS-1797343917331.webp]]
 
 ![[Guidelines to GATE-CS-20241115084254322.webp]]
 
@@ -1380,6 +1669,10 @@ In case of finite AGP, apply the $S-rS$ procedure.
 
 ### Guidelines to Graph Theory
 
+- **Bi-partite** graphs have so many results and theorems attached to almost every concept, so always think of whether a given graph might be bi-partite as well.
+- **Star graph** $K_{1, n}$ can be used as a counter example to prove many cases, so always think of it once.
+- Also check for cases with **connected and disconnected** 
+
 ![[Guidelines to GATE-CS-1752802606340.webp]]
 
 - there is no well-defined formula for counting graphs on unlabelled n vertices, have to count step by step, so large values won't be asked.
@@ -1387,29 +1680,326 @@ In case of finite AGP, apply the $S-rS$ procedure.
 - do not forget the isolated vertex (degree 0 vertex)
 - By default, assume the given graph is simple graph. If the graph is not simple (contains self loops), it will be mentioned in the question.
 
-- Graph isomorphism questions are done by elimination options by ruling out the graphs with different graph invariant values, and not the other way around.Don't go hunting down the isomorphic graph, simply delete the options which are not isomorphic.
+![[Guidelines to GATE-CS-1796544992159.webp]]
+
+![[Guidelines to GATE-CS-1796548341516.webp]]
+
+![[Guidelines to GATE-CS-1796548501986.webp]]
+
+![[Guidelines to GATE-CS-1795958507290.webp]]
+
+![[Guidelines to GATE-CS-1796016422920.webp]]
+
+![[Guidelines to GATE-CS-1796016711485.webp]]
+
+![[Guidelines to GATE-CS-1795962204933.webp]]
+
+- There is no degree concept for directed graphs, so instead of summation of degress, we separately count in-degrees and out-degrees.
+
+![[Guidelines to GATE-CS-1795962323942.webp]]
+
+![[Guidelines to GATE-CS-1796039251238.webp]]
+
+![[Guidelines to GATE-CS-1795962713591.webp]]
+
+![[Guidelines to GATE-CS-1795962823102.webp]]
+
+- Distance = shortest path between two vertices
+- Diameter = the maximum of all distances (maximum of all shortest path)
+
+![[Guidelines to GATE-CS-1796041691952.webp]]
+
+#### Graph Isomorphism and Complement
+
+- Graph isomorphism questions are done by elimination of options by ruling out the graphs with different graph invariant values, and not the other way around. Don't go hunting down the isomorphic graph, simply delete the options which are not isomorphic.
 
 ![[Guidelines to GATE-CS-1747223203132.webp]]
 
+
+![[Guidelines to GATE-CS-1796046515636.webp]]
+
+- The complement of a disconnected graph is always connected. 
+- The complement of a connected graph is either connected or disconnected.
+
+![[Guidelines to GATE-CS-1796046619230.webp]]
+
+![[Guidelines to GATE-CS-1796046739983.webp]]
+![[Guidelines to GATE-CS-1796049340000.webp]]
+#### Bipartite Graphs
+
+![[Guidelines to GATE-CS-1796105844093.webp]]
+
+![[Guidelines to GATE-CS-1796106616848.webp]]
+
+![[Guidelines to GATE-CS-1796106873083.webp]]
+
+![[Guidelines to GATE-CS-1796107769504.webp]]
+
+![[Guidelines to GATE-CS-1796107854100.webp]]
+
+#### Trees and Rooted Trees
+
+![[Guidelines to GATE-CS-1796108441821.webp]]
+
+![[Guidelines to GATE-CS-1796108463909.webp]]
+
+![[Guidelines to GATE-CS-1796128096963.webp]]
+
+![[Guidelines to GATE-CS-1796128915852.webp]]
+
+![[Guidelines to GATE-CS-1796370104739.webp]]
+
+![[Guidelines to GATE-CS-1796128935134.webp]]
+
+![[Guidelines to GATE-CS-1796131033905.webp]]
+
+![[Guidelines to GATE-CS-1796133573701.webp]]
 
 - Height vs Depth in a rooted tree.
 
 ![[Guidelines to GATE-CS-1747498266960.webp]]
 
 
-- Be careful with english wordings and meaning
+> [!analogy] 
+> Height vs Depth in a rooted tree "Someone from bottom looks up and the person at the height looks down"
+> 
+> ![[Guidelines to GATE-CS-1796134246156.webp]]
+> 
+> Children are always one level above from their parents.
+> Root is at level 0
 
-![[Guidelines to GATE-CS-1747589220229.webp]]
+![[Guidelines to GATE-CS-1796135996342.webp|Look for the context of Tree whether its a free tree or rooted tree]]
 
+![[Guidelines to GATE-CS-1796138365016.webp]]
 
-- Star graph can be used as a counter example to prove many cases, so always think of it once.
+![[Guidelines to GATE-CS-1796141489672.webp]]
+![[Guidelines to GATE-CS-1796141500334.webp]]
+![[Guidelines to GATE-CS-1796141647480.webp]]
+
+![[Guidelines to GATE-CS-1796142802369.webp]]
+
+- Each non null pointer in a node can be considered as an outgoing edge.
+
+![[Guidelines to GATE-CS-1796211524705.webp]]
+
+- Ancestors/descendents of a node include the node as well, and only proper ancestors/ proper descendants of a node doesn't include the note itself.
+
+#### Planar Graph
+
+![[Guidelines to GATE-CS-1796220363247.webp]]
+
+- But the degree of each face may change with each planar representation of a planar graph, but the summation of degree of faces will always be twice the number of edges.
+
+![[Guidelines to GATE-CS-1796220966909.webp]]
+
+![[Guidelines to GATE-CS-1796221894914.webp]]
+
+![[Guidelines to GATE-CS-1796221912444.webp]]
+
+![[Guidelines to GATE-CS-1796223913414.webp]]
+![[Guidelines to GATE-CS-1796223866550.webp]]
+
+![[Guidelines to GATE-CS-1796224251466.webp]]
+![[Guidelines to GATE-CS-1796224376093.webp]]
+
+![[Guidelines to GATE-CS-1796229462273.webp]]
+
+![[Guidelines to GATE-CS-1796229498232.webp|Smallest graphs which are non-planar]]
+
+![[Guidelines to GATE-CS-1796287099493.webp]]
+
+#### Graph Coloring
+
+![[Guidelines to GATE-CS-1796268991961.webp]]
+
+- If a graph $G$ is $k$-colorable, then $\chi(G) \le k$.
+
+![[Guidelines to GATE-CS-1796272538449.webp]]
+
+![[Guidelines to GATE-CS-1796271632642.webp]]
+
+![[Guidelines to GATE-CS-1796272557287.webp]]
+
+![[Guidelines to GATE-CS-1796272832262.webp]]
+
+![[Guidelines to GATE-CS-1796276642871.webp]]
+
+![[Guidelines to GATE-CS-1796277085006.webp]]
+
+![[Guidelines to GATE-CS-1796277153159.webp]]
+
+![[Guidelines to GATE-CS-1796282220036.webp]]
+
+![[Guidelines to GATE-CS-1796282164691.webp]]
+![[Guidelines to GATE-CS-1796282172816.webp]]
+
+![[Guidelines to GATE-CS-1796490089016.webp]]
+
+![[Guidelines to GATE-CS-1796403787383.webp]]
+
+![[Guidelines to GATE-CS-1796404746681.webp]]
+
+![[Guidelines to GATE-CS-1796404920640.webp]]
+
+![[Guidelines to GATE-CS-1796405686732.webp]]
+
+#### Havel Hakimi Algorithm
+
+![[Guidelines to GATE-CS-1796283920561.webp]]
+
+![[Guidelines to GATE-CS-1796285130031.webp]]
+
+![[Guidelines to GATE-CS-1747589220229.webp|Be careful with english wordings and meaning]]
+
+#### Clique Independent Vertex Cover Edge Cover Matching
+
 - Look for the unfair and fair cases, when looking for minimum and maximum number of something.
+
+![[Guidelines to GATE-CS-1747475923185.webp]]
+
+![[Guidelines to GATE-CS-1796291239919.webp]]
+
+![[Guidelines to GATE-CS-1796291411348.webp]]
 
 ![[Guidelines to GATE-CS-1748090986510.webp]]
 
-![[Guidelines to GATE-CS-1751027316104.webp]]
+![[Guidelines to GATE-CS-1796292009045.webp]]
+![[Guidelines to GATE-CS-1796292024607.webp]]
+
+![[Guidelines to GATE-CS-1796298309292.webp]]
+
+![[Guidelines to GATE-CS-1796298443361.webp]]
+
+![[Guidelines to GATE-CS-1796298595621.webp]]
+
+![[Guidelines to GATE-CS-1796379431209.webp]]
+
+![[Guidelines to GATE-CS-1796394303276.webp]]
+
+![[Guidelines to GATE-CS-1796394609019.webp]]
+
+![[Guidelines to GATE-CS-1796394826067.webp]]
+
+![[Guidelines to GATE-CS-1796304327873.webp]]
+
+![[Guidelines to GATE-CS-1796304519265.webp|$\alpha + \beta = \,\mid V \mid$]]
+
+![[Guidelines to GATE-CS-1796302416169.webp|Each edge covers two vertices, and every vertex must be covered]]
+
+
+
+![[Guidelines to GATE-CS-1796308135776.webp]]
+
+![[Guidelines to GATE-CS-1796317618307.webp]]
+
+![[Guidelines to GATE-CS-1796563493717.webp]]
+
+![[Guidelines to GATE-CS-1796401107904.webp]]
+![[Guidelines to GATE-CS-1796400893765.webp]]
+
+![[Guidelines to GATE-CS-1796401163374.webp]]
+
+![[Guidelines to GATE-CS-1796369371548.webp]]
+
+![[Guidelines to GATE-CS-1796579369945.webp]]
+
+![[Guidelines to GATE-CS-1796573541754.webp]]
+
+> [!important]
+> Empty matching set is also a matching, since there is no violation for a matching set.
+
+![[Guidelines to GATE-CS-1796402026012.webp]]
+![[Guidelines to GATE-CS-1796402033570.webp]]
+![[Guidelines to GATE-CS-1796491522544.webp]]
+![[Guidelines to GATE-CS-1796402040786.webp]]
+
+
+#### Connectivity
+
+![[Guidelines to GATE-CS-1796491027778.webp]]
+
+- A cut edge can only be an acyclic edge.
+
+![[Guidelines to GATE-CS-1796529773365.webp]]
+![[Guidelines to GATE-CS-1796529783113.webp]]
+
+![[Guidelines to GATE-CS-1796529870685.webp]]
+![[Guidelines to GATE-CS-1796529887766.webp]]
+
+![[Guidelines to GATE-CS-1796533324686.webp]]
+
+![[Guidelines to GATE-CS-1796534101328.webp]]
+
+![[Guidelines to GATE-CS-1796533401262.webp]]
+
+- connectivity number $\kappa$ of a connected graph tells what is the minimum number of vertices needed to disconnect the connected graph.
+
+![[Guidelines to GATE-CS-1796533880323.webp]]
+![[Guidelines to GATE-CS-1796533860656.webp]]
+
+![[Guidelines to GATE-CS-1796535266932.webp]]
+![[Guidelines to GATE-CS-1796537127860.webp]]
+
+![[Guidelines to GATE-CS-1796534203752.webp]]
+
+![[Guidelines to GATE-CS-1796538469361.webp]]
+![[Guidelines to GATE-CS-1796538482874.webp]]
+
+![[Guidelines to GATE-CS-1796539015101.webp]]
+
+![[Guidelines to GATE-CS-1796539445520.webp]]
+
+![[Guidelines to GATE-CS-1796543152403.webp]]
+
+![[Guidelines to GATE-CS-1796543651935.webp]]
+
+![[Guidelines to GATE-CS-1796543757620.webp]]
+![[Guidelines to GATE-CS-1796543768084.webp]]
+
+#### Euler and Hamiltoninan Graphs
+
+![[Guidelines to GATE-CS-1796551362844.webp]]
+![[Guidelines to GATE-CS-1796551371403.webp]]
+
+![[Guidelines to GATE-CS-1796551607505.webp]]
+
+![[Guidelines to GATE-CS-1796552496376.webp]]
+
+![[Guidelines to GATE-CS-1796552628143.webp]]
+
+![[Guidelines to GATE-CS-1796552502872.webp]]
+
+![[Guidelines to GATE-CS-1796552924434.webp]]
+
+![[Guidelines to GATE-CS-1796553120712.webp]]
+
+![[Guidelines to GATE-CS-1796553550626.webp]]
+
+![[Guidelines to GATE-CS-1796558271869.webp]]
+
+![[Guidelines to GATE-CS-1796553612694.webp]]
+
+![[Guidelines to GATE-CS-1796553587653.webp]]
+
+![[Guidelines to GATE-CS-1796558412578.webp]]
+
+![[Guidelines to GATE-CS-1796558574266.webp]]
+
+![[Guidelines to GATE-CS-1796558614417.webp]]
+
+![[Guidelines to GATE-CS-1796562143181.webp]]
+
+![[Guidelines to GATE-CS-1796562971251.webp]]
+
+![[Guidelines to GATE-CS-1796554227910.webp]]
+
+![[Guidelines to GATE-CS-1796559154334.webp]]
+
+
+#### Adjacency Matrix
 
 ![[Guidelines to GATE-CS-1751027255363.webp]]
+
 
 ![[Guidelines to GATE-CS-1751306897723.webp]]
 ![[Guidelines to GATE-CS-1751306907305.webp]]
@@ -1571,8 +2161,11 @@ $$
 - there can be infinite number of regular expressions (DFAs) for a given regular language, but every regular expression (DFAs) expresses a unique regular language.
 
 ![[Guidelines to GATE-CS-1756201479900.webp]]
+![[Guidelines to GATE-CS-1795246140063.webp]]
 
 ![[Guidelines to GATE-CS-1756202673969.webp]]
+![[Guidelines to GATE-CS-1795252401753.webp]]
+
 
 - Factors that can independently repeat can be put together in union and closure, but whereas the ones that cannot independently repeat cannot be put together in a union and closure.
 
@@ -1583,14 +2176,22 @@ $$
 
 ![[Guidelines to GATE-CS-1756203121519.webp]]
 
-![[Guidelines to GATE-CS-1756204782879.webp]]
+![[Guidelines to GATE-CS-1795264569631.webp]]
+
+![[Guidelines to GATE-CS-1795267093223.webp]]
+
+![[Guidelines to GATE-CS-1795268382132.webp]]
+
+![[Guidelines to GATE-CS-1795337280558.webp]]
 
 ![[Guidelines to GATE-CS-1747988047228.webp]]
 
+![[Guidelines to GATE-CS-1795358912777.webp]]
 
 ![[Guidelines to GATE-CS-1748004320047.webp]]
 
 - Every regular language satisfies Pumping lemma.
+
 ![[Guidelines to GATE-CS-1748532669869.webp]]
 
 - Pumping lemma is used to prove non-regularity of languages.
@@ -1690,10 +2291,162 @@ $$
 
 ## Guidelines to Linear Algebra
 
+- If a set of $m$ vectors are picked from a vector space $\mathbb{R}^n$, where (m > n), then there can be atmost n LI vectors in that set (from 0 to n). There cannot be more than n LI vectors. Any additional vectors more than n vectors will always be linearly dependent on those LI vectors.
+- There can be cases, where the picked vectors are all just linearly dependent vectors and there are no or not sufficient LI vectors. 
+
+> [!NOTE] LI vectors cannot produce other LI vectors.
+> LI vectors can only generate Linearly depenedent vectors on them.
+> If LI vectors generate other LI vectors, it doesn't make any sense.
+
+- If $k$ Linearly independent vectors from vector space $\mathbb{R}^n$, where $k \lt n$, are picked to form a set of $k$ vectors, then these $k$ LI vectors cannot produce more ($\gt k$) linearly **independent** vectors.
+- But those $k$ LI vectors can generate more linearly dependent vectors.
+- Only $n$ LI vectors have to be picked from $\mathbb{R}^n$ to span (fill) the complete vector space.
+
+- If there are m equations and n unknowns, then the matrix is $A_{m \times n}$ i.e. n vectors from $\mathbb{R}^m$ space.
+
+![[Guidelines to GATE-CS-1796473793390.webp]]
+
+
+![[Guidelines to GATE-CS-1796474838213.webp]]
+![[Guidelines to GATE-CS-1796474849548.webp]]
+
+![[Guidelines to GATE-CS-1796475774069.webp]]
+
+- Nullity = dimension of null space = no of free variables
+
+![[Guidelines to GATE-CS-1796475912149.webp]]
+
+$(A. B)^T = B^T . A^T$
+$I^n = I$
+
+
+Solutions of Ax = 0 and Ax = b differ by a constant vector
+
+![[Gaussian Elimination-1743937714912.webp]]
+
+![[Guidelines to GATE-CS-1796476029932.webp|Two points are different, one talks about nullity and the other talks about rank]]
+
+![[Guidelines to GATE-CS-1796478250239.webp]]
+
+![[Guidelines to GATE-CS-1796804939814.webp]]
+
+- Refer [[Determinants#Axioms of Determinants|Axioms of determinants]] once
+
+![[Guidelines to GATE-CS-1796626980916.webp]]
+
+![[Guidelines to GATE-CS-1796630710857.webp]]
+
+- Take a look at [[Determinants#Inverse of Matrices|inverses]] once.
+- $C_{ij}$ does not depend on the element $a_{ij}$.
+- Adjoint of a matrix $A$ is the transpose of its co-factor element matrix.
+
+![[Guidelines to GATE-CS-1796632575677.webp]]
+![[Guidelines to GATE-CS-1796656559431.webp]]
+
+
+![[Guidelines to GATE-CS-1796723992180.webp]]
+
+![[Guidelines to GATE-CS-1796806925015.webp]]
+
+![[Guidelines to GATE-CS-1796744588973.webp]]
+
+
+![[Guidelines to GATE-CS-1796745425106.webp]]
+
+![[Guidelines to GATE-CS-1796744641360.webp]]
+
+![[Guidelines to GATE-CS-1796745357072.webp]]
+
+- Each matrix of order $n \times n$ can have at most $n$ eigen values (either distinct or repeating).
+
+![[Guidelines to GATE-CS-1796745480291.webp]]
+
+- For symmetric matrices, overall, you will get exactly $n$ LI eigen vectors even if eigen values repeat. For repeating eigen values, the number of LI eigen vectors will be same as its arithmetic multiplicity (AM).
+
+![[Guidelines to GATE-CS-1796818640610.webp]]
+
+![[Guidelines to GATE-CS-1796745854625.webp]]
+
+![[Guidelines to GATE-CS-1796747014736.webp]]
+
+- Matrices $A$ and $A - \lambda I$ are different.
+
+- Only in case of $\lambda = 0$, we can say anything about rank interms of eigen values, since $\mid A - \lambda I \mid = 0$ becomes $\mid A \mid = 0$ and we get to know that matrix $A$ itself is singular and rank (A) $\lt n$
+
+![[Guidelines to GATE-CS-1796808392523.webp]]
+
+![[Guidelines to GATE-CS-1796809068293.webp]]
+
+- If $\mid A \mid \not= 0$, then the columns are linearly independent, since there is no eigen value 0, and if $\mid A \mid = 0$, then the columns are linearly dependent, since if 2 columns are same, then the determinant is 0.
+
+- If you know that $\mid A \mid \not= 0$, then you can straight away say that rank (A) = n, but if you know that $\mid A \mid = 0$, then you need to know GM corresponding to $\lambda = 0$ to know know the nullity, and then so on rank.
+
+- The solution for $Ax = 0$ becomes the eigen vector for when the eigen value is $\lambda = 0$.
+
+![[Guidelines to GATE-CS-1796820784201.webp]]
+
+- It doesn't mean, all the eigen values of AB and BA are same, but only the non-zero eigen values. 
+- The number of zero eigen values depend on the order of AB and BA.
+
+![[Guidelines to GATE-CS-1796821021986.webp]]
+
+![[Guidelines to GATE-CS-1796821688257.webp]]
+
+![[Guidelines to GATE-CS-1796818702777.webp]]
+![[Guidelines to GATE-CS-1796818713687.webp]]
+
+![[Guidelines to GATE-CS-1796823138504.webp]]
+
+- For the matrix $A^k$, the eigen value is $\lambda^k$ and $x$ is the eigen vector.
+- Eigen vectors doesn't change in all these cases.
+
+![[Guidelines to GATE-CS-1796823411603.webp]]
+
+- Substitute $\lambda$ in place of $A$, (opposite of CH theorem)
+
+![[Guidelines to GATE-CS-1796823684751.webp]]
+
+![[Guidelines to GATE-CS-1796823662689.webp]]
+
+- A matrix is diagonalizable iff if it has $n$ LI eigen vectors.
+
+- Look at [[LU Decomposition]] once, for easy shortcut summary.
+- For LU decomposition of a matrix $A$, it should be reduced to a row echelon form $U$ without interchanging any rows.
+
+![[Guidelines to GATE-CS-1796887164462.webp]]
+![[Guidelines to GATE-CS-1796887326949.webp]]
+
+![[Guidelines to GATE-CS-1796887420971.webp]]
+
+![[Guidelines to GATE-CS-1796887614316.webp]]
+
+![[Guidelines to GATE-CS-1796887674610.webp]]
+
+![[Guidelines to GATE-CS-1796887928049.webp]]
+
+The diagonal elements has to be all 0s, because the matrix has to be flipped over the principal diagonal.
+
+![[Guidelines to GATE-CS-1796887904711.webp]]
+
+![[Guidelines to GATE-CS-1796888478486.webp]]
+
+![[Guidelines to GATE-CS-1796888561789.webp]]
+
+![[Guidelines to GATE-CS-1796889159214.webp|Orthogonal vectors]]
+
+![[Guidelines to GATE-CS-1796889180703.webp|Orthonormal vectors]]
+
+![[Guidelines to GATE-CS-1796890963953.webp]]
+![[Guidelines to GATE-CS-1796891173779.webp]]
+![[Guidelines to GATE-CS-1796894435824.webp]]
+
+![[Guidelines to GATE-CS-1796895232320.webp]]
+![[Guidelines to GATE-CS-1796895259800.webp]]
 
 
 
 ## Guidelines to Aptitude
+
 
 
 ![[Guidelines to GATE-CS-20250106204408153.webp|remainders when divided by 7]]

@@ -11,6 +11,7 @@ tags:
   - Algorithm/DivideAndConquer
 ---
 # Counting Inversion
+
 Two indices $i \lt j$ form an inversion $(i, j)$ if $a[i] \gt a[j]$. The relationships for this condition is strict.
 
 If there is an inversion $(i, j)$ in an array $T$, then there are at least $(j - i)$ inversions in $T$.

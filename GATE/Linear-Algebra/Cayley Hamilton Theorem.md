@@ -13,6 +13,7 @@ tags:
   - LinearAlgebra/EigenVectors
 ---
 # Cayley Hamilton Theorem
+
 > [!theorem] 
 > Every square matrix satisfies its own characteristic equation.
 

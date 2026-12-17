@@ -46,14 +46,14 @@ All operands are implicit
 ```armasm
 ADD ; <TOS> <-- <TOS - 1> + <TOS>
 
-SUB ;<TOS> <-- <TOS - 1> - <TOS>
+SUB ; <TOS> <-- <TOS - 1> - <TOS>
 
-MUL ;<TOS> <-- <TOS - 1> * <TOS>
+MUL ; <TOS> <-- <TOS - 1> * <TOS>
 ```
 
 The two operands are obtained from the stack section of the process. [[Registers and Status Flags in CPU#Stack Pointer SP|Stack pointer register]] points to the top of the stack of a process in main memory.
 
-In stack-based ISA, <mark class="hltr-blue">ALU considers the top of the stack data as second operand and the one below top of the stack data as first operand</mark>.
+In stack-based ISA, ==🟠ALU considers the top of the stack data as second operand and the one below top of the stack data as first operand==.
 
 ![[Instruction Set Architecture-20240731093613820.webp]]
 

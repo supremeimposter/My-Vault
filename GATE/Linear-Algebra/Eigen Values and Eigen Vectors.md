@@ -1,18 +1,20 @@
 ---
-pdf: 
-module: 
-lecture: 
+pdf:
+module:
+lecture:
 date: 2024-05-10T16:41:00
 version:
   - LA-24
-last-revision: 
+last-revision:
 notes-taken: false
 tags:
-  - LinearAlgebra/EigenVectors LinearAlgebra/EigenValues
+  - LinearAlgebra
 ---
 # Eigen Values and Eigen Vectors
 
 When a matrix $A$ is multiplied by a vector $x$, then are certain possibilities,
+
+
 1. The vector gets transformed into a new vector.
 $$
 Ax = b
@@ -88,6 +90,7 @@ A (kx) &= k \; Ax\\
 $$
 
 ## Characteristic Equation
+
 Since both the eigen values and eigen vectors are unknown in the equation $Ax=\lambda x$, characteristic equation is solved to find $\lambda$ and $x$.
 $$
 \begin{equation} 
@@ -138,14 +141,16 @@ $$
 > $$
 > p(\lambda) = \lambda (\lambda - 2) (\lambda - 3)^2
 > $$
-> 1. Eigen values = $\{1, 2, 3, 3\}$
+> 1. Eigen values = $\{0, 2, 3, 3\}$
 > 2. Dimension of the matrix = sum of powers = $1+1+2 = 4$
 > 3. Determinant of the matrix = Product of eigen values = $0$
 > 4. Trace of the matrix = Sum of eigen values = $8$
 
-If the columns of a matrix $A$ are linearly dependent i.e. $A$ is singluar, then one of the eigen values must be $0$.
+If the columns of a matrix $A$ are linearly dependent i.e. $A$ is singluar, then one of the eigen values must be $0$, which is different from the matrix $(A - \lambda \mathcal{L})$
+
 
 ## Linearly independent Eigen vectors
+
 Consider the characteristic equation in which eigen values are repeating,
 $$
 (\lambda - \lambda_{1})^{m_{1}} (\lambda - \lambda_{2})^{m_{2}} \dots (\lambda - \lambda_{k})^{m_{k}} = 0
@@ -162,11 +167,11 @@ For every eigen value $\lambda$,
 1. Geometric Multiplicity: No of LI eigen vectors corresponding to $\lambda$
 2. Arithmetic Multiplicity: No of times $\lambda$ is repeating
 
-Consider the eigen value $(\lambda - \lambda_{k})^{p}$, there can be only atmost $p$ LI eigen vectors corresponding to $\lambda = \lambda_{k}$, hence
+Consider the eigen value $(\lambda - \lambda_{k})^{p}$, which repeats $p$ times, there can be only atmost $p$ LI eigen vectors corresponding to $\lambda = \lambda_{k}$, hence
 $$
 \text{GM} \le \text{AM}
 $$
-No of LI eigen vectors corresponding to $\lambda_{m}$ is same as nullity of the matrix $(A - \lambda_{m} \mathcal{I})\;x = 0$
+No of LI eigen vectors corresponding to $\lambda_{m}$ is same as nullity of the matrix $(A - \lambda_{m} \mathcal{I})\;x = 0$ (similar to solution to guassian elimination).
 
 > [!summary] 
 
@@ -191,6 +196,7 @@ $$
 > Symmetric matrices provide an interesting case scenario regarding the number of LI eigen vectors.
 
 ## Real Symmetric Matrices
+
 Even when there are one or more repeating eigen values, symmetric matrices $(A^T = A)$ of order $n$ have **<mark style="background-color: #fff88f; color: black">exactly</mark>** $n$ LI eigen vectors i.e. $\text{AM} = \text{GM}$.
 
 Properties of Real Symmetric matrices,
@@ -236,6 +242,7 @@ For any value of $\lambda$, the system $(A - \lambda \mathcal{I})\; x = 0$ alway
 
 ---
 ## Eigen Vectors of $AB$ and $BA$
+
 > [!attention] 
 > Non-square matrices are also discussed in this section.
 
@@ -297,11 +304,11 @@ $$
 If one of the eigen values of the matrix $A$ is 0, then the matrix $A$ is singular i.e. $\det(A) = 0$, then $A^{-1}$ does not exist.
 
 ![[Eigen Values and Eigen Vectors-20240513121821741.webp]]
+
 In general, if $\lambda$ is the eigen value of $A$, just substitute the matrix with the eigen value.
 $$
 A^k + A^{k - 1} + A^{-1} \implies \lambda^k + \lambda^{k - 1} + \lambda^{-1}
 $$
-
 > [!NOTE] 
 > This seems similar to [[Cayley Hamilton Theorem|Cayley Hamilton Theorem]]
 

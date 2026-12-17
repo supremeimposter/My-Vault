@@ -49,6 +49,10 @@ this is talking about kernel level threads, read this line "OS maintains smaller
 ![[OS PYQs-20241023154733305.webp]]
 
 
+
+![[OS PYQs-1797176695103.webp]]
+
+
 > [!question] 
 > [Operating System: GATE CSE 2004 | Question: 11](https://gateoverflow.in/1008/gate-cse-2004-question-11)
 

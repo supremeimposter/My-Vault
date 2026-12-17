@@ -1,0 +1,1047 @@
+/* ============================================================================
+ * Jade Horse — An Obsidian Theme
+ * Inspired by Omarchy's "Jade Horse" (Year of the Horse) carved jade palette.
+ *
+ * Dark Mode  : Deep Forest Jade & Translucent Celadon (canonical palette)
+ * Light Mode : Pale Celadon Porcelain & Jade Ink
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 1. Shared Foundation, Typography & Geometry
+ * -------------------------------------------------------------------------- */
+body {
+  /* Fonts — respects Obsidian's user font overrides automatically */
+  --font-interface-theme: "Adwaita Sans", "Inter", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-text-theme: "Adwaita Sans", "Inter", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-monospace-theme: "JetBrainsMono Nerd Font", "iA Writer Mono S", ui-monospace, monospace;
+
+  /* Reading rhythm */
+  --line-height-normal: 1.62;
+  --line-height-tight: 1.35;
+  --p-spacing: 1.05rem;
+  --heading-spacing: calc(var(--p-spacing) * 2.2);
+
+  /* Radii */
+  --radius-s: 5px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --input-radius: 6px;
+  --checkbox-radius: 4px;
+  --tag-radius: 999px;
+
+  /* Heading typography scale */
+  --h1-size: 1.72em;
+  --h2-size: 1.44em;
+  --h3-size: 1.24em;
+  --h4-size: 1.12em;
+  --h5-size: 1.02em;
+  --h6-size: 0.92em;
+
+  --h1-weight: 700;
+  --h2-weight: 660;
+  --h3-weight: 630;
+  --h4-weight: 620;
+  --h5-weight: 600;
+  --h6-weight: 600;
+
+  --h1-letter-spacing: -0.02em;
+  --h2-letter-spacing: -0.014em;
+  --h3-letter-spacing: -0.008em;
+  --h4-letter-spacing: -0.004em;
+  --h6-letter-spacing: 0.04em;
+
+  --inline-title-size: 1.9em;
+  --inline-title-weight: 700;
+  --inline-title-letter-spacing: -0.022em;
+  --inline-title-margin-bottom: 0.65em;
+
+  /* Links */
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+
+  /* Blockquotes */
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--interactive-accent);
+  --blockquote-font-style: normal;
+
+  /* Callouts (Obsidian 1.15+ native color-mix syntax) */
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.24;
+  --callout-radius: var(--radius-m);
+  --callout-padding: 12px 16px 12px 18px;
+  --callout-title-padding: 0 0 4px 0;
+  --callout-blend-mode: normal;
+
+  --callout-default: var(--color-blue);
+  --callout-info: var(--color-blue);
+  --callout-todo: var(--color-blue);
+  --callout-abstract: var(--color-cyan);
+  --callout-summary: var(--color-cyan);
+  --callout-tip: var(--color-cyan);
+  --callout-important: var(--color-green);
+  --callout-success: var(--color-green);
+  --callout-question: var(--color-yellow);
+  --callout-warning: var(--color-orange);
+  --callout-fail: var(--color-red);
+  --callout-error: var(--color-red);
+  --callout-bug: var(--color-red);
+  --callout-example: var(--color-purple);
+
+  /* Code */
+  --code-radius: 6px;
+  --code-border-width: 1px;
+  --code-size: 0.875em;
+
+  /* Tags */
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.62em;
+  --tag-padding-y: 0.18em;
+  --tag-size: 0.84em;
+  --tag-weight: 500;
+
+  /* Tables */
+  --table-border-width: 1px;
+  --table-header-weight: 600;
+  --table-line-height: 1.45;
+  --table-selection-border-width: 2px;
+  --table-selection-border-radius: 4px;
+
+  /* Lists & Checkboxes */
+  --list-bullet-size: 0.32em;
+  --list-spacing: 0.14em;
+  --checklist-done-decoration: line-through;
+
+  /* Chrome & Dividers */
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --hr-thickness: 1px;
+  --tab-outline-width: 1px;
+  --tab-curve: 8px;
+  --tab-radius-active: 8px 8px 0 0;
+  --scrollbar-width: 10px;
+  --scrollbar-height: 10px;
+  --scrollbar-radius: 999px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Dark Mode — Canonical Jade Horse (Omarchy Palette)
+ * -------------------------------------------------------------------------- */
+.theme-dark {
+  color-scheme: dark;
+
+  /* Core Omarchy Jade Horse Palette */
+  --jh-bg-abyss: #0a1713;          /* darker_background */
+  --jh-bg-sidebar: #0f1e19;        /* dark_background */
+  --jh-bg-primary: #142620;        /* background */
+  --jh-bg-elevated: #1a3028;       /* subtle raised layer */
+  --jh-bg-surface: #203b31;        /* lighter_background */
+  --jh-bg-hover: #25453a;          /* interactive hover */
+  --jh-bg-selection: #2b5147;      /* selection */
+
+  --jh-border-subtle: #1e382f;
+  --jh-border-default: #27473c;
+  --jh-border-hover: #386254;
+  --jh-border-focus: #64887b;
+
+  --jh-fg-bright: #f0faf4;         /* bright_foreground */
+  --jh-fg-normal: #dfede5;         /* foreground */
+  --jh-fg-light: #bed6c9;          /* light_foreground */
+  --jh-fg-muted: #91ad9f;          /* dark_foreground */
+  --jh-fg-faint: #64887b;          /* muted */
+
+  --jh-red: #d88d91;
+  --jh-bright-red: #e6a6aa;
+  --jh-orange: #d2ab8d;
+  --jh-yellow: #c5cc91;
+  --jh-bright-yellow: #dce1ac;
+  --jh-green: #8bcbb1;             /* accent & jade green */
+  --jh-bright-green: #a7dfc5;
+  --jh-cyan: #86c7c5;
+  --jh-bright-cyan: #a2dcda;
+  --jh-blue: #96b7d0;
+  --jh-bright-blue: #b0cde3;
+  --jh-magenta: #b7a1c8;
+  --jh-bright-magenta: #cfbce0;
+  --jh-pink: #d89bb8;
+  --jh-brown: #7e8970;
+
+  /* Accent HSL (#8bcbb1 -> hsl(156, 38%, 67%)) */
+  --accent-h: 156;
+  --accent-s: 38%;
+  --accent-l: 67%;
+
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-1: hsl(calc(var(--accent-h) - 2), calc(var(--accent-s) * 1.15), calc(var(--accent-l) * 1.14));
+  --color-accent-2: hsl(calc(var(--accent-h) - 4), calc(var(--accent-s) * 1.25), calc(var(--accent-l) * 1.26));
+  --color-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+
+  /* Obsidian Base Surface Ramp */
+  --mono-0: #0a1713;
+  --mono-100: #f0faf4;
+  --mono-rgb-0: 10, 23, 19;
+  --mono-rgb-100: 240, 250, 244;
+
+  --color-base-00: #142620;
+  --color-base-05: #0f1e19;
+  --color-base-10: #0f1e19;
+  --color-base-20: #0f1e19;
+  --color-base-25: #1a3028;
+  --color-base-30: #203b31;
+  --color-base-35: #2b5147;
+  --color-base-40: #386254;
+  --color-base-50: #64887b;
+  --color-base-60: #7e9c8f;
+  --color-base-70: #91ad9f;
+  --color-base-100: #dfede5;
+
+  /* Obsidian 1.15+ Secondary Surface Ramp (used in Settings & Modals) */
+  --color-secondary-2: #142620;
+  --color-secondary-3: #1e382f;
+  --color-secondary-4: #203b31;
+  --color-secondary-5: #27473c;
+  --color-secondary-6: #386254;
+
+  /* Semantic Colors & RGB Triplets */
+  --color-red: var(--jh-red);
+  --color-orange: var(--jh-orange);
+  --color-yellow: var(--jh-yellow);
+  --color-green: var(--jh-green);
+  --color-cyan: var(--jh-cyan);
+  --color-blue: var(--jh-blue);
+  --color-purple: var(--jh-magenta);
+  --color-pink: var(--jh-pink);
+
+  --color-red-rgb: 216, 141, 145;
+  --color-orange-rgb: 210, 171, 141;
+  --color-yellow-rgb: 197, 204, 145;
+  --color-green-rgb: 139, 203, 177;
+  --color-cyan-rgb: 134, 199, 197;
+  --color-blue-rgb: 150, 183, 208;
+  --color-purple-rgb: 183, 161, 200;
+  --color-pink-rgb: 216, 155, 184;
+
+  /* Core Backgrounds */
+  --background-primary: var(--jh-bg-primary);
+  --background-primary-alt: var(--jh-bg-sidebar);
+  --background-secondary: var(--jh-bg-sidebar);
+  --background-secondary-alt: var(--jh-bg-abyss);
+
+  /* Modifiers & Interactive States */
+  --background-modifier-hover: rgba(139, 203, 177, 0.08);
+  --background-modifier-active-hover: rgba(139, 203, 177, 0.14);
+  --background-modifier-border: var(--jh-border-subtle);
+  --background-modifier-border-hover: var(--jh-border-hover);
+  --background-modifier-border-focus: var(--jh-green);
+  --background-modifier-form-field: var(--jh-bg-abyss);
+  --background-modifier-form-field-hover: var(--jh-bg-sidebar);
+  --background-modifier-cover: rgba(6, 15, 12, 0.72);
+  --background-modifier-message: #1c352c;
+  --background-modifier-box-shadow: rgba(4, 12, 9, 0.55);
+  --background-modifier-error: var(--jh-red);
+  --background-modifier-error-hover: var(--jh-bright-red);
+  --background-modifier-warning: var(--jh-orange);
+  --background-modifier-warning-hover: var(--jh-yellow);
+  --background-modifier-success: var(--jh-green);
+
+  --interactive-normal: var(--jh-bg-surface);
+  --interactive-hover: var(--jh-bg-hover);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+
+  /* Text Hierarchy */
+  --text-normal: var(--jh-fg-normal);
+  --text-muted: var(--jh-fg-muted);
+  --text-faint: var(--jh-fg-faint);
+  --text-on-accent: var(--jh-bg-abyss);
+  --text-on-accent-inverted: var(--jh-fg-bright);
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--color-accent-1);
+  --text-error: var(--jh-red);
+  --text-warning: var(--jh-orange);
+  --text-success: var(--jh-green);
+  --text-selection: rgba(43, 81, 71, 0.85);
+  --caret-color: var(--jh-fg-bright);
+
+  /* Highlighting */
+  --highlight-mix-blend-mode: normal;
+  --text-highlight-bg: rgba(197, 204, 145, 0.24);
+  --highlight-background: var(--text-highlight-bg);
+
+  /* Heading Mineral Spectrum */
+  --inline-title-color: var(--jh-fg-bright);
+  --h1-color: var(--jh-bright-green);
+  --h2-color: var(--jh-green);
+  --h3-color: var(--jh-cyan);
+  --h4-color: var(--jh-yellow);
+  --h5-color: var(--jh-blue);
+  --h6-color: var(--jh-magenta);
+  --heading-formatting: var(--jh-border-focus);
+
+  /* Emphasis & Prose */
+  --bold-color: var(--jh-fg-bright);
+  --italic-color: var(--jh-fg-light);
+  --blockquote-color: var(--jh-fg-light);
+  --blockquote-background-color: rgba(15, 30, 25, 0.62);
+  --callout-quote: var(--jh-fg-muted);
+  --hr-color: var(--jh-border-default);
+
+  /* Links */
+  --link-color: var(--color-accent);
+  --link-color-hover: var(--color-accent-1);
+  --link-external-color: var(--jh-blue);
+  --link-external-color-hover: var(--jh-bright-blue);
+  --link-unresolved-color: var(--color-accent);
+  --link-unresolved-opacity: 0.62;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: rgba(139, 203, 177, 0.45);
+
+  /* Code & Syntax Highlighting (aligned with Jade Horse semantic palette) */
+  --code-background: var(--jh-bg-sidebar);
+  --code-border-color: var(--jh-border-default);
+  --code-normal: var(--jh-cyan);
+  --code-comment: var(--jh-fg-faint);
+  --code-keyword: var(--jh-bright-magenta);
+  --code-string: var(--jh-green);
+  --code-value: var(--jh-orange);
+  --code-function: var(--jh-blue);
+  --code-property: var(--jh-cyan);
+  --code-operator: var(--jh-bright-blue);
+  --code-important: var(--jh-red);
+  --code-tag: var(--jh-red);
+  --code-punctuation: var(--jh-fg-muted);
+
+  /* Tags */
+  --tag-color: var(--jh-bright-cyan);
+  --tag-color-hover: var(--jh-fg-bright);
+  --tag-background: rgba(134, 199, 197, 0.11);
+  --tag-background-hover: rgba(134, 199, 197, 0.22);
+  --tag-border-color: rgba(134, 199, 197, 0.24);
+  --tag-border-color-hover: rgba(134, 199, 197, 0.48);
+
+  /* Checkboxes & Toggles */
+  --checkbox-marker-color: var(--jh-bg-abyss);
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-border-color: var(--jh-fg-faint);
+  --checkbox-border-color-hover: var(--color-accent);
+  --checklist-done-color: var(--jh-fg-muted);
+  --toggle-thumb-color: var(--jh-fg-bright);
+  --slider-thumb-background: var(--jh-fg-bright);
+  --slider-thumb-background-hover: var(--jh-bright-green);
+
+  /* Lists & Indentation Guides */
+  --list-marker-color: var(--jh-fg-faint);
+  --list-marker-color-hover: var(--color-accent);
+  --list-marker-color-collapsed: var(--color-accent);
+  --indentation-guide-color: rgba(139, 203, 177, 0.13);
+  --indentation-guide-color-active: rgba(139, 203, 177, 0.36);
+
+  /* Tables & Bases */
+  --table-background: transparent;
+  --table-border-color: var(--jh-border-default);
+  --table-header-background: var(--jh-bg-sidebar);
+  --table-header-background-hover: var(--jh-bg-elevated);
+  --table-header-border-color: var(--jh-border-hover);
+  --table-header-color: var(--jh-bright-green);
+  --table-row-alt-background: rgba(15, 30, 25, 0.42);
+  --table-row-background-hover: rgba(139, 203, 177, 0.07);
+  --table-row-alt-background-hover: rgba(139, 203, 177, 0.09);
+  --table-selection: rgba(139, 203, 177, 0.14);
+  --table-selection-border-color: var(--interactive-accent);
+  --bases-table-header-background: var(--jh-bg-sidebar);
+  --bases-table-group-background: var(--jh-bg-elevated);
+  --bases-cards-background: var(--jh-bg-elevated);
+  --bases-kanban-column-background: var(--jh-bg-sidebar);
+  --bases-kanban-card-background: var(--jh-bg-primary);
+
+  /* Workspace Chrome — Titlebar, Tabs, Sidebar, Ribbon, Status Bar */
+  --titlebar-background: var(--jh-bg-sidebar);
+  --titlebar-background-focused: var(--jh-bg-sidebar);
+  --titlebar-text-color: var(--jh-fg-faint);
+  --titlebar-text-color-focused: var(--jh-fg-normal);
+
+  --ribbon-background: var(--jh-bg-sidebar);
+  --ribbon-background-collapsed: var(--jh-bg-primary);
+
+  --tab-container-background: var(--jh-bg-sidebar);
+  --tab-background-active: var(--jh-bg-primary);
+  --tab-text-color: var(--jh-fg-faint);
+  --tab-text-color-active: var(--jh-fg-light);
+  --tab-text-color-focused: var(--jh-fg-muted);
+  --tab-text-color-focused-active: var(--jh-fg-normal);
+  --tab-text-color-focused-active-current: var(--jh-fg-bright);
+  --tab-text-color-focused-highlighted: var(--color-accent);
+  --tab-outline-color: var(--jh-border-subtle);
+  --tab-divider-color: var(--jh-border-default);
+
+  --nav-item-color: var(--jh-fg-muted);
+  --nav-item-color-hover: var(--jh-fg-bright);
+  --nav-item-color-active: var(--color-accent-1);
+  --nav-item-color-selected: var(--jh-fg-bright);
+  --nav-item-background-hover: rgba(139, 203, 177, 0.07);
+  --nav-item-background-active: rgba(139, 203, 177, 0.14);
+  --nav-item-background-selected: rgba(43, 81, 71, 0.72);
+  --nav-heading-color: var(--jh-fg-normal);
+  --nav-heading-color-hover: var(--jh-fg-bright);
+
+  --icon-color: var(--jh-fg-muted);
+  --icon-color-hover: var(--jh-fg-bright);
+  --icon-color-active: var(--color-accent);
+  --icon-color-focused: var(--jh-fg-bright);
+
+  --status-bar-background: var(--jh-bg-sidebar);
+  --status-bar-border-color: var(--jh-border-subtle);
+  --status-bar-text-color: var(--jh-fg-muted);
+
+  /* Modals, Settings, Menus, Command Palette, Tooltips, Notices */
+  --modal-background: var(--jh-bg-primary);
+  --modal-sidebar-background: var(--jh-bg-sidebar);
+  --modal-border-color: var(--jh-border-default);
+  --settings-background: var(--jh-bg-primary);
+  --setting-items-background: var(--jh-bg-sidebar);
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: var(--jh-border-subtle);
+  --setting-items-divider-color: var(--jh-border-subtle);
+
+  --menu-background: var(--jh-bg-sidebar);
+  --menu-border-color: var(--jh-border-default);
+  --prompt-background: var(--jh-bg-sidebar);
+  --prompt-border-color: var(--jh-border-hover);
+  --suggestion-background: var(--jh-bg-sidebar);
+  --search-result-background: var(--jh-bg-primary);
+
+  --tooltip-background: var(--jh-bg-surface);
+  --tooltip-color: var(--jh-fg-bright);
+  --notice-background: var(--jh-bg-surface);
+  --notice-color: var(--jh-fg-bright);
+  --notice-border: 1px solid var(--jh-border-hover);
+
+  /* Properties / Frontmatter */
+  --metadata-label-text-color: var(--jh-fg-muted);
+  --metadata-input-text-color: var(--jh-fg-normal);
+  --metadata-divider-color: var(--jh-border-subtle);
+  --pill-background: rgba(139, 203, 177, 0.09);
+  --pill-background-hover: rgba(139, 203, 177, 0.16);
+  --pill-color: var(--jh-fg-light);
+  --pill-color-hover: var(--jh-fg-bright);
+  --pill-border-color: var(--jh-border-default);
+
+  /* Graph & Canvas */
+  --graph-line: var(--jh-border-hover);
+  --graph-node: var(--jh-green);
+  --graph-node-focused: var(--jh-fg-bright);
+  --graph-node-unresolved: var(--jh-fg-faint);
+  --graph-node-tag: var(--jh-cyan);
+  --graph-node-attachment: var(--jh-yellow);
+  --graph-text: var(--jh-fg-normal);
+
+  --canvas-background: var(--jh-bg-primary);
+  --canvas-dot-pattern: var(--jh-border-default);
+
+  /* Scrollbars */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(139, 203, 177, 0.16);
+  --scrollbar-active-thumb-bg: rgba(139, 203, 177, 0.36);
+
+  /* Shadows */
+  --shadow-edges: inset 0 0 0 0.5px rgba(240, 250, 244, 0.08);
+  --shadow-xs: 0 1px 6px rgba(4, 12, 9, 0.2), 0 4px 20px rgba(4, 12, 9, 0.35), var(--shadow-edges);
+  --shadow-s: 0 2px 6px rgba(4, 12, 9, 0.32), 0 12px 28px rgba(4, 12, 9, 0.45);
+  --shadow-l: 0 4px 14px rgba(4, 12, 9, 0.36), 0 24px 64px rgba(4, 12, 9, 0.55);
+  --input-shadow: inset 0 1px 2px rgba(4, 12, 9, 0.35), 0 0 0 1px var(--jh-border-default);
+  --input-shadow-hover: inset 0 1px 2px rgba(4, 12, 9, 0.4), 0 0 0 1px var(--jh-border-hover);
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Light Mode — Jade Porcelain (Celadon Mist Counterpart)
+ * -------------------------------------------------------------------------- */
+.theme-light {
+  color-scheme: light;
+
+  --jh-bg-abyss: #d7e5de;
+  --jh-bg-sidebar: #e5efe9;
+  --jh-bg-primary: #f3f8f5;
+  --jh-bg-elevated: #ebf3ef;
+  --jh-bg-surface: #dce8e2;
+  --jh-bg-hover: #cfe0d7;
+  --jh-bg-selection: #c1dbd0;
+
+  --jh-border-subtle: #d6e4dd;
+  --jh-border-default: #c2d6cc;
+  --jh-border-hover: #9dbcb0;
+  --jh-border-focus: #1d7357;
+
+  --jh-fg-bright: #0d1d17;
+  --jh-fg-normal: #162922;
+  --jh-fg-light: #2b453b;
+  --jh-fg-muted: #426256;
+  --jh-fg-faint: #5e7d71;
+
+  --jh-red: #a33c44;
+  --jh-bright-red: #8c2e36;
+  --jh-orange: #945427;
+  --jh-yellow: #6b681d;
+  --jh-bright-yellow: #595615;
+  --jh-green: #1d7357;
+  --jh-bright-green: #155c45;
+  --jh-cyan: #196f6c;
+  --jh-bright-cyan: #125856;
+  --jh-blue: #295e85;
+  --jh-bright-blue: #1e4b6d;
+  --jh-magenta: #6a4a85;
+  --jh-bright-magenta: #573a70;
+  --jh-pink: #99436b;
+  --jh-brown: #5b634e;
+
+  --accent-h: 160;
+  --accent-s: 60%;
+  --accent-l: 28%;
+
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-1: hsl(calc(var(--accent-h) - 2), calc(var(--accent-s) * 1.05), calc(var(--accent-l) * 0.85));
+  --color-accent-2: hsl(calc(var(--accent-h) - 4), calc(var(--accent-s) * 1.1), calc(var(--accent-l) * 0.72));
+  --color-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+
+  --mono-0: #f3f8f5;
+  --mono-100: #0d1d17;
+  --mono-rgb-0: 243, 248, 245;
+  --mono-rgb-100: 13, 29, 23;
+
+  --color-base-00: #f3f8f5;
+  --color-base-05: #eef5f1;
+  --color-base-10: #e8f1ec;
+  --color-base-20: #e5efe9;
+  --color-base-25: #dce8e2;
+  --color-base-30: #cde0d6;
+  --color-base-35: #bad2c6;
+  --color-base-40: #9dbcb0;
+  --color-base-50: #5e7d71;
+  --color-base-60: #4d6e61;
+  --color-base-70: #426256;
+  --color-base-100: #162922;
+
+  --color-red: var(--jh-red);
+  --color-orange: var(--jh-orange);
+  --color-yellow: var(--jh-yellow);
+  --color-green: var(--jh-green);
+  --color-cyan: var(--jh-cyan);
+  --color-blue: var(--jh-blue);
+  --color-purple: var(--jh-magenta);
+  --color-pink: var(--jh-pink);
+
+  --color-red-rgb: 163, 60, 68;
+  --color-orange-rgb: 148, 84, 39;
+  --color-yellow-rgb: 107, 104, 29;
+  --color-green-rgb: 29, 115, 87;
+  --color-cyan-rgb: 25, 111, 108;
+  --color-blue-rgb: 41, 94, 133;
+  --color-purple-rgb: 106, 74, 133;
+  --color-pink-rgb: 153, 67, 107;
+
+  --background-primary: var(--jh-bg-primary);
+  --background-primary-alt: var(--jh-bg-elevated);
+  --background-secondary: var(--jh-bg-sidebar);
+  --background-secondary-alt: var(--jh-bg-surface);
+
+  --background-modifier-hover: rgba(29, 115, 87, 0.08);
+  --background-modifier-active-hover: rgba(29, 115, 87, 0.14);
+  --background-modifier-border: var(--jh-border-subtle);
+  --background-modifier-border-hover: var(--jh-border-hover);
+  --background-modifier-border-focus: var(--jh-green);
+  --background-modifier-form-field: #fbfdfc;
+  --background-modifier-form-field-hover: #ffffff;
+  --background-modifier-cover: rgba(16, 36, 29, 0.35);
+  --background-modifier-message: #1c352c;
+  --background-modifier-box-shadow: rgba(16, 36, 29, 0.12);
+
+  --interactive-normal: var(--jh-bg-surface);
+  --interactive-hover: var(--jh-bg-hover);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+
+  --text-normal: var(--jh-fg-normal);
+  --text-muted: var(--jh-fg-muted);
+  --text-faint: var(--jh-fg-faint);
+  --text-on-accent: #f3f8f5;
+  --text-on-accent-inverted: #162922;
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--color-accent-1);
+  --text-error: var(--jh-red);
+  --text-warning: var(--jh-orange);
+  --text-success: var(--jh-green);
+  --text-selection: rgba(29, 115, 87, 0.22);
+  --caret-color: var(--jh-green);
+
+  --highlight-mix-blend-mode: multiply;
+  --text-highlight-bg: rgba(197, 204, 145, 0.48);
+  --highlight-background: var(--text-highlight-bg);
+
+  --inline-title-color: var(--jh-fg-bright);
+  --h1-color: var(--jh-bright-green);
+  --h2-color: var(--jh-green);
+  --h3-color: var(--jh-cyan);
+  --h4-color: var(--jh-yellow);
+  --h5-color: var(--jh-blue);
+  --h6-color: var(--jh-magenta);
+  --heading-formatting: var(--jh-fg-faint);
+
+  --bold-color: var(--jh-fg-bright);
+  --italic-color: var(--jh-fg-light);
+  --blockquote-color: var(--jh-fg-light);
+  --blockquote-background-color: rgba(229, 239, 233, 0.65);
+  --callout-quote: var(--jh-fg-muted);
+  --hr-color: var(--jh-border-default);
+
+  --link-color: var(--color-accent);
+  --link-color-hover: var(--color-accent-1);
+  --link-external-color: var(--jh-blue);
+  --link-external-color-hover: var(--jh-bright-blue);
+  --link-unresolved-color: var(--color-accent);
+  --link-unresolved-opacity: 0.6;
+  --link-unresolved-decoration-style: dotted;
+
+  --code-background: var(--jh-bg-elevated);
+  --code-border-color: var(--jh-border-default);
+  --code-normal: var(--jh-cyan);
+  --code-comment: var(--jh-fg-faint);
+  --code-keyword: var(--jh-magenta);
+  --code-string: var(--jh-green);
+  --code-value: var(--jh-orange);
+  --code-function: var(--jh-blue);
+  --code-property: var(--jh-cyan);
+  --code-operator: var(--jh-bright-blue);
+  --code-important: var(--jh-red);
+  --code-tag: var(--jh-red);
+  --code-punctuation: var(--jh-fg-muted);
+
+  --tag-color: var(--jh-cyan);
+  --tag-color-hover: var(--jh-bright-cyan);
+  --tag-background: rgba(25, 111, 108, 0.09);
+  --tag-background-hover: rgba(25, 111, 108, 0.16);
+  --tag-border-color: rgba(25, 111, 108, 0.22);
+  --tag-border-color-hover: rgba(25, 111, 108, 0.42);
+
+  --checkbox-marker-color: #f3f8f5;
+  --checkbox-border-color: var(--jh-fg-faint);
+  --checkbox-border-color-hover: var(--color-accent);
+  --checklist-done-color: var(--jh-fg-muted);
+
+  --table-border-color: var(--jh-border-default);
+  --table-header-background: var(--jh-bg-sidebar);
+  --table-header-border-color: var(--jh-border-hover);
+  --table-header-color: var(--jh-bright-green);
+  --table-row-alt-background: rgba(229, 239, 233, 0.45);
+  --table-row-background-hover: rgba(29, 115, 87, 0.06);
+  --table-row-alt-background-hover: rgba(29, 115, 87, 0.08);
+  --table-selection: rgba(29, 115, 87, 0.12);
+
+  --titlebar-background: var(--jh-bg-sidebar);
+  --titlebar-background-focused: var(--jh-bg-sidebar);
+  --ribbon-background: var(--jh-bg-sidebar);
+  --tab-container-background: var(--jh-bg-sidebar);
+  --tab-background-active: var(--jh-bg-primary);
+  --tab-text-color: var(--jh-fg-faint);
+  --tab-text-color-focused-active-current: var(--jh-fg-bright);
+  --tab-outline-color: var(--jh-border-subtle);
+
+  --nav-item-color: var(--jh-fg-muted);
+  --nav-item-color-hover: var(--jh-fg-bright);
+  --nav-item-color-active: var(--jh-bright-green);
+  --nav-item-background-hover: rgba(29, 115, 87, 0.07);
+  --nav-item-background-active: rgba(29, 115, 87, 0.13);
+
+  --status-bar-background: var(--jh-bg-sidebar);
+  --status-bar-border-color: var(--jh-border-subtle);
+
+  --modal-background: var(--jh-bg-primary);
+  --modal-sidebar-background: var(--jh-bg-sidebar);
+  --modal-border-color: var(--jh-border-default);
+  --settings-background: var(--jh-bg-primary);
+  --setting-items-background: #fbfdfc;
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: var(--jh-border-subtle);
+  --setting-items-divider-color: var(--jh-border-subtle);
+  --menu-background: #fbfdfc;
+  --menu-border-color: var(--jh-border-default);
+  --prompt-background: #fbfdfc;
+  --prompt-border-color: var(--jh-border-hover);
+  --tooltip-background: #162922;
+  --tooltip-color: #f3f8f5;
+  --notice-background: #162922;
+  --notice-color: #f3f8f5;
+
+  --graph-line: var(--jh-border-hover);
+  --graph-node: var(--jh-green);
+  --graph-node-focused: var(--jh-fg-bright);
+  --graph-node-unresolved: var(--jh-fg-faint);
+  --graph-node-tag: var(--jh-cyan);
+  --graph-node-attachment: var(--jh-yellow);
+
+  --scrollbar-thumb-bg: rgba(29, 115, 87, 0.18);
+  --scrollbar-active-thumb-bg: rgba(29, 115, 87, 0.36);
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Prose, Headings, Horizontal Rules & Emphasis
+ * -------------------------------------------------------------------------- */
+.inline-title {
+  letter-spacing: var(--inline-title-letter-spacing);
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  padding-bottom: 0.22em;
+  border-bottom: 1px solid color-mix(in srgb, var(--h1-color) 20%, transparent);
+}
+
+.markdown-rendered h6,
+.HyperMD-header-6 {
+  text-transform: uppercase;
+}
+
+.markdown-rendered hr,
+.cm-s-obsidian .hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--jh-border-default) 16%,
+    var(--jh-border-focus) 50%,
+    var(--jh-border-default) 84%,
+    transparent 100%
+  );
+  margin: 2em 0;
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  border-radius: 3px;
+  padding: 0.04em 0.24em;
+}
+
+.markdown-rendered del,
+.cm-s-obsidian span.cm-strikethrough {
+  color: var(--text-faint);
+}
+
+/* Subtle polished underlines on links */
+.markdown-rendered a,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-url {
+  text-underline-offset: 0.2em;
+  transition: color 120ms ease;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Blockquotes & Callouts
+ * -------------------------------------------------------------------------- */
+.markdown-rendered blockquote {
+  padding: 0.65em 1.1em;
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  background-color: var(--blockquote-background-color);
+}
+
+.callout {
+  border-inline-start: 3px solid var(--callout-color);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--callout-color) 8%, transparent);
+}
+
+.callout-title {
+  letter-spacing: -0.005em;
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. Inline Code & Fenced Code Blocks (Reading View + Live Preview)
+ * -------------------------------------------------------------------------- */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  background-color: var(--code-background);
+  color: var(--code-normal);
+  border: 1px solid var(--code-border-color);
+  border-radius: var(--radius-s);
+  padding: 0.1em 0.38em;
+}
+
+/* Avoid double border inside inline code formatting spans in Live Preview */
+.cm-s-obsidian span.cm-inline-code.cm-formatting {
+  border: none;
+  padding-inline: 0.08em;
+  color: var(--text-faint);
+}
+
+.markdown-rendered pre {
+  background-color: var(--code-background);
+  border: 1px solid var(--code-border-color);
+  border-radius: var(--radius-m);
+  padding: 1em 1.2em;
+}
+
+.markdown-rendered pre > code {
+  color: var(--text-normal);
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.markdown-rendered pre button.copy-code-button {
+  background-color: var(--jh-bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--jh-border-default);
+  border-radius: var(--radius-s);
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.markdown-rendered pre button.copy-code-button:hover {
+  background-color: var(--jh-bg-hover);
+  color: var(--jh-fg-bright);
+  border-color: var(--color-accent);
+}
+
+/* Italic comments in code blocks */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata,
+.cm-s-obsidian span.cm-comment {
+  font-style: italic;
+}
+
+/* ----------------------------------------------------------------------------
+ * 7. Markdown Tables
+ * -------------------------------------------------------------------------- */
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--radius-m);
+  margin: 1.25em 0;
+}
+
+.markdown-preview-view table {
+  width: 100%;
+}
+
+.markdown-rendered thead th {
+  background-color: var(--table-header-background);
+  color: var(--table-header-color);
+  border-width: 0 1px 1px 0;
+  border-color: var(--table-header-border-color);
+  padding: 0.6em 0.85em;
+  text-align: start;
+}
+
+.markdown-rendered thead tr:first-child th:first-child {
+  border-top-left-radius: calc(var(--radius-m) - 1px);
+}
+
+.markdown-rendered thead tr:first-child th:last-child {
+  border-top-right-radius: calc(var(--radius-m) - 1px);
+}
+
+.markdown-rendered thead th:last-child {
+  border-inline-end-width: 0;
+}
+
+.markdown-rendered tbody td {
+  border-width: 0 1px 1px 0;
+  border-color: var(--table-border-color);
+  padding: 0.55em 0.85em;
+}
+
+.markdown-rendered tbody td:last-child {
+  border-inline-end-width: 0;
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-bottom-width: 0;
+}
+
+.markdown-rendered tbody tr:last-child td:first-child {
+  border-bottom-left-radius: calc(var(--radius-m) - 1px);
+}
+
+.markdown-rendered tbody tr:last-child td:last-child {
+  border-bottom-right-radius: calc(var(--radius-m) - 1px);
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+  background-color: var(--table-row-alt-background);
+}
+
+.markdown-rendered tbody tr:hover {
+  background-color: var(--table-row-background-hover);
+}
+
+/* Live Preview table widget polish */
+.cm-table-widget table {
+  margin: 0;
+  border-radius: var(--radius-s);
+}
+
+/* ----------------------------------------------------------------------------
+ * 8. MathJax / LaTeX & Footnotes
+ * -------------------------------------------------------------------------- */
+.math-block {
+  padding: 0.75em 1em;
+  margin: 1em 0;
+  border-radius: var(--radius-m);
+  background-color: color-mix(in srgb, var(--background-primary-alt) 65%, transparent);
+  border: 1px solid var(--background-modifier-border);
+  overflow-x: auto;
+}
+
+.footnotes {
+  color: var(--text-muted);
+  font-size: var(--font-smaller);
+}
+
+/* ----------------------------------------------------------------------------
+ * 9. Workspace Chrome — Tabs, File Explorer, Active Line & Focus States
+ * -------------------------------------------------------------------------- */
+
+/* Subtle Jade top hairline on the active editor tab */
+.workspace-split.mod-root .workspace-tab-header.is-active {
+  box-shadow:
+    inset 0 2px 0 0 var(--interactive-accent),
+    0 0 0 var(--tab-outline-width) var(--tab-outline-color);
+}
+
+.workspace-split.mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
+  color: var(--text-normal);
+}
+
+/* Active file & sidebar tree item accent bar */
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  box-shadow: inset 2px 0 0 0 var(--interactive-accent);
+  font-weight: 500;
+}
+
+.nav-folder-title {
+  font-weight: 500;
+}
+
+/* Subtle active editor line highlight in Live Preview / Source Mode */
+.theme-dark .cm-editor .cm-active.cm-line {
+  background-color: rgba(139, 203, 177, 0.045);
+}
+
+.theme-light .cm-editor .cm-active.cm-line {
+  background-color: rgba(29, 115, 87, 0.045);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--text-selection);
+  color: var(--jh-fg-bright);
+}
+
+/* Command Palette & Quick Switcher */
+.prompt {
+  box-shadow: var(--shadow-l);
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--nav-item-background-active);
+  color: var(--jh-fg-bright);
+  box-shadow: inset 2px 0 0 0 var(--interactive-accent);
+}
+
+.suggestion-highlight {
+  color: var(--color-accent-1);
+  font-weight: 600;
+}
+
+/* Search result match highlights */
+.search-result-file-title {
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.search-result-file-match-replace-button,
+.search-result-file-matched-text {
+  background-color: color-mix(in srgb, var(--color-yellow) 28%, transparent);
+  color: var(--jh-fg-bright);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Buttons & Interactive Controls */
+button.mod-cta {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color 120ms ease, transform 80ms ease;
+}
+
+button.mod-cta:hover {
+  background-color: var(--interactive-accent-hover);
+  color: var(--text-on-accent);
+}
+
+button.mod-warning {
+  background-color: var(--color-red);
+  color: var(--jh-bg-abyss);
+  font-weight: 600;
+}
+
+.theme-light button.mod-warning {
+  color: #f3f8f5;
+}
+
+/* Toggles */
+.checkbox-container.is-enabled {
+  background-color: var(--interactive-accent);
+}
+
+.theme-dark .checkbox-container.is-enabled:after {
+  background-color: var(--jh-bg-abyss);
+}
+
+/* Modals & Settings */
+.modal {
+  box-shadow: var(--shadow-l);
+}
+
+.vertical-tab-header {
+  background-color: var(--modal-sidebar-background);
+  border-inline-end: 1px solid var(--background-modifier-border);
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+/* Status bar */
+.status-bar {
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--status-bar-border-color);
+  border-inline-start: 1px solid var(--status-bar-border-color);
+}
+
+/* Popover hover previews */
+.popover.hover-popover {
+  border: 1px solid var(--jh-border-hover);
+  box-shadow: var(--shadow-l);
+}
+
+/* Menus */
+.menu {
+  box-shadow: var(--shadow-s);
+}
+
+.menu-item.selected:not(.is-disabled):not(.is-label) {
+  background-color: var(--nav-item-background-active);
+  color: var(--jh-fg-bright);
+}

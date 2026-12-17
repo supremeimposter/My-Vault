@@ -23,6 +23,8 @@ where $a, b$ are constants and $a \ge 1, b \gt 1$
 - The cost of each node in the tree is a function of $n$ at that level i.e. $f(n)$ 
 ![[Masters Theorem-20240413171745658.webp|$T(n) = aT \big( \frac{n}{b} \big) + f(n)$]]
 
+![[Masters Theorem-1797006002261.webp]]
+
 > [!attention] Masters Theorem cannot give the exact complexity. 
 > So when the options do not have asymptotic notations better use tree or substitution method.
 >> [!example] GATE IT 2008 : Q44 
@@ -30,6 +32,7 @@ where $a, b$ are constants and $a \ge 1, b \gt 1$
 >> Here in this example, the options are for exact value and NOT asymptotic bound.
 
 ## Polynomial comparison
+
 > [!lecture] Lecture-4.a
 - The polynomially greater or smaller comparison is based on terms of $n$ 
 - After cancelling out the common terms, if there is some polynomial still remaining, then it can be polynomial-ly greater or smaller.
@@ -38,6 +41,7 @@ where $a, b$ are constants and $a \ge 1, b \gt 1$
 
 > [!intuition] At least one of the sides must have the term $n$ for comparison
 > If one of the sides has only $log n$ and the other has $1$, then also polynomial comparison CANNOT be made.
+> $\log n$ is not polynomial, but logarithmic.
 
 - Masters theorem CANNOT be applied if polynomial comparison cannot be made. In those cases, Generalised and Extended Masters theorems can be used.
 

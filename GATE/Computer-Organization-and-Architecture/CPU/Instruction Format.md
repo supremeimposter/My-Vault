@@ -169,6 +169,8 @@ The encodings of the instructions are,
 
 ---
 
+## Different Formats in a single CPU
+
 From the expanding opcode technique, it is evident that,
 
 In a single CPU, there cannot be two different instruction formats for the same operation, since a particular operation has a unique opcode.

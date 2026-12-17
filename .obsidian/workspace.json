@@ -4,11 +4,61 @@
     "type": "split",
     "children": [
       {
-        "id": "f5b89db6f1e09b3f",
+        "id": "0db92b6a93445326",
         "type": "tabs",
         "children": [
           {
-            "id": "7b788ce81cda6ddc",
+            "id": "a979cb9d9bf15c0b",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "GATE/Computer-Organization-and-Architecture/Computer Organization and Architecture.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "pinned": true,
+              "icon": "lucide-file",
+              "title": "Computer Organization and Architecture"
+            }
+          },
+          {
+            "id": "a9bac0ad145acb77",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "GATE/Pyqs/COA PYQs.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "COA PYQs"
+            }
+          },
+          {
+            "id": "d532e2ca8ba4a1bd",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -32,12 +82,12 @@
             }
           },
           {
-            "id": "193af301c95db8a2",
+            "id": "a07cfc2291c734c0",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GATE/Error Journal for GATE CS.md",
+                "file": "GATE/Computer-Organization-and-Architecture/CPU/Instruction Type.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -52,58 +102,11 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Error Journal for GATE CS"
-            }
-          },
-          {
-            "id": "1200fff9e49ffa71",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "GATE/TheoryOfComputation/Theory of Computation.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "Theory of Computation"
-            }
-          },
-          {
-            "id": "355c13d7108f7f33",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "GATE/Pyqs/TOC PYQs.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "TOC PYQs"
+              "title": "Instruction Type"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -137,7 +140,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "{equation}",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -171,7 +174,7 @@
       {
         "id": "e047f71d444b979e",
         "type": "tabs",
-        "dimension": 60.43521266073195,
+        "dimension": 66.4,
         "children": [
           {
             "id": "4de834b516a58502",
@@ -179,7 +182,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "GATE/TheoryOfComputation/Theory of Computation.md",
+                "file": "GATE/Computer-Organization-and-Architecture/CPU/Instruction Execution Cycle.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -189,7 +192,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for Theory of Computation"
+              "title": "Backlinks for Instruction Execution Cycle"
             }
           },
           {
@@ -198,12 +201,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "GATE/TheoryOfComputation/Theory of Computation.md",
+                "file": "GATE/Computer-Organization-and-Architecture/Basic-components-of-computer-and-main-memory/Main Memory and Addressability.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from Theory of Computation"
+              "title": "Outgoing links from Main Memory and Addressability"
             }
           },
           {
@@ -242,9 +245,7 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
+                "useHierarchy": true
               },
               "icon": "lucide-tags",
               "title": "Tags"
@@ -256,27 +257,10 @@
       {
         "id": "5df95600f2476df0",
         "type": "tabs",
-        "dimension": 19.782393669634025,
+        "dimension": 33.6,
         "children": [
           {
             "id": "537addfb8bc17cc8",
-            "type": "leaf",
-            "state": {
-              "type": "map-of-content",
-              "state": {},
-              "icon": "stacked-levels",
-              "title": "Map of Content"
-            }
-          }
-        ]
-      },
-      {
-        "id": "08f40b03134ac188",
-        "type": "tabs",
-        "dimension": 19.782393669634025,
-        "children": [
-          {
-            "id": "2dfb6fd80d8d72fb",
             "type": "leaf",
             "state": {
               "type": "map-of-content",
@@ -297,50 +281,51 @@
       "canvas:Create new canvas": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
-      "workspaces:Manage workspace layouts": false,
       "darlal-switcher-plus:Open in Headings Mode": false,
       "darlal-switcher-plus:Open Symbols for the active editor": false,
+      "workspaces:Manage workspace layouts": false,
       "map-of-content:Update Map of Content": false
     }
   },
-  "active": "7b788ce81cda6ddc",
+  "active": "d532e2ca8ba4a1bd",
   "lastOpenFiles": [
-    "GATE/Pyqs/TOC PYQs.md",
+    "attachments/Guidelines to GATE-CS-1797529230041.webp",
+    "attachments/Guidelines to GATE-CS-1797521536460.webp",
+    "attachments/Guidelines to GATE-CS-1797517482509.webp",
+    "attachments/Guidelines to GATE-CS-1797517332536.webp",
+    "attachments/Guidelines to GATE-CS-1797517306861.webp",
+    "attachments/Guidelines to GATE-CS-1797517162814.webp",
+    "attachments/Guidelines to GATE-CS-1797517010748.webp",
+    "attachments/Guidelines to GATE-CS-1797516412437.webp",
+    "attachments/Guidelines to GATE-CS-1797516313686.webp",
+    "GATE/Computer-Organization-and-Architecture/CPU/Instruction Type.md",
     "GATE/Guidelines to GATE-CS.md",
-    "GATE/TheoryOfComputation/Theory of Computation.md",
+    "attachments/Guidelines to GATE-CS-1797515939178.webp",
+    "attachments/Guidelines to GATE-CS-1797515833115.webp",
+    "GATE/Computer-Organization-and-Architecture/CPU/Instruction Format.md",
+    "GATE/Computer-Organization-and-Architecture/Computer Organization and Architecture.md",
+    "GATE/Computer-Organization-and-Architecture/CPU/Instruction Set Architecture.md",
+    "GATE/Computer-Organization-and-Architecture/CPU/Addressing Modes.md",
+    "GATE/Computer-Organization-and-Architecture/CPU/Registers and Status Flags in CPU.md",
+    "GATE/Computer-Organization-and-Architecture/Basic-components-of-computer-and-main-memory/Memory Interfacing and Expansion.md",
+    "GATE/Computer-Organization-and-Architecture/Basic-components-of-computer-and-main-memory/Main Memory and Addressability.md",
+    "GATE/Pyqs/OS PYQs.md",
+    "GATE/OperatingSystems/Synchronization in OS.md",
+    "GATE/OperatingSystems/Operating Systems.md",
+    "GATE/Pyqs/COA PYQs.md",
+    "GATE/Computer-Organization-and-Architecture/Floating-Point-Representation/Floating Point Representation.md",
+    "GATE/Computer-Organization-and-Architecture/Basic-components-of-computer-and-main-memory/Introduction to COA.md",
+    "GATE/OperatingSystems/Process in Operating Systems.md",
+    "GATE/OperatingSystems/Threads.md",
+    "GATE/Untitled.md",
     "GATE/Error Journal for GATE CS.md",
-    "attachments/Error Journal for GATE CS-1795178501884.webp",
-    "attachments/Guidelines to GATE-CS-1795153876377.webp",
-    "attachments/Guidelines to GATE-CS-1795153787521.webp",
-    "attachments/Guidelines to GATE-CS-1795152270964.webp",
-    "attachments/Guidelines to GATE-CS-1795150881945.webp",
-    "attachments/Guidelines to GATE-CS-1795149226953.webp",
-    "attachments/Guidelines to GATE-CS-1795149053930.webp",
-    "attachments/Guidelines to GATE-CS-1795076768493.webp",
-    "attachments/Guidelines to GATE-CS-1795071885604.webp",
-    "attachments/Guidelines to GATE-CS-1795071880987.webp",
-    "GATE/TheoryOfComputation/Regular Languages and Finite Automata/Deterministic Finite Automata.md",
-    "GATE/TheoryOfComputation/Turing Machines and Undecidability/Dovetailiing Technique.md",
-    "GATE/Pyqs/Combinatronics PYQs.md",
-    "GATE/DiscreteMathematics/Combinatronics/Distributing Objects into Boxes.md",
-    "GATE/DiscreteMathematics/Discrete Mathematics.md",
-    "GATE/DiscreteMathematics/Combinatronics/Binomial Theorem.md",
-    "GATE/DiscreteMathematics/Combinatronics/Permutations and Combinations.md",
-    "GATE/DiscreteMathematics/Functions/Function Definition.md",
-    "GATE/DiscreteMathematics/Combinatronics/Basic Counting Principles.md",
-    "GATE/DiscreteMathematics/Combinatronics/Combinatorial Identities.md",
-    "GATE/DiscreteMathematics/Combinatronics/Counting Nothing.md",
-    "GATE/DiscreteMathematics/Combinatronics/Inclusion Exclusion Principle.md",
-    "GATE/Pyqs/Set Theory PYQs.md",
-    "GATE/Pyqs/Logic PYQs.md",
-    "GATE/DiscreteMathematics/First-Order-Logic/Arguments in FOL.md",
-    "Word-Smith/ws-settings.md",
+    "GATE/Algorithms/Recurrence-Relation/Change of Variable or Domain Transformation.md",
+    "GATE/Algorithms/Recurrence-Relation/Masters Theorem.md",
+    "GATE/Algorithms/Algorithms.md",
+    "GATE/Algorithms/Divide-and-Conquer/Counting Inversion.md",
+    "GATE/Algorithms/Recurrence-Relation/Tree Method.md",
+    "GATE/Algorithms/Recurrence-Relation/Characterizing Running Times.md",
     "Word-Smith",
-    "GATE/Pyqs/C PYQs.md",
-    "GATE/Programming-with-C/Analysis and Doubts in C.md",
-    "GATE/DiscreteMathematics/Propositional-Logic/Arguments and Inference.md",
-    "GATE/Digital-Logic/Analysis/If two boolean expressions are known to be never 1 simultaneously.md",
-    "GATE/Digital-Logic/Combinational Circuits/Carry Look Ahead Adder.md",
     "GATE/Digital-Logic/Analysis",
     "GATE/Digital-Logic/Digital-Logic-Mindmap.canvas",
     "GATE/DatabaseManagementSystem/Database-Management-System-Mindmap.canvas",

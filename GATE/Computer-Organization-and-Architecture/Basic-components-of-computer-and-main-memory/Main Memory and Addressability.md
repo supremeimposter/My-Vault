@@ -71,7 +71,7 @@ flexGrow=0.7
 
 ## Byte Ordering
 
-- When the memory is <mark class="hltr-red">byte-addressable and multi-byte primitive data</mark> is stored, then byte ordering (Endian-ness) comes into play.
+- When the **memory is byte-addressable and multi-byte primitive data** is stored, then byte ordering (Endian-ness) comes into play.
 - Endian-ness is a property of CPU (system). The data is stored according to endian-ness only in the main memory.
 
 > [!convention] 
@@ -96,7 +96,7 @@ flexGrow=0.7
 
 - In Byte ordering, the data is ordered by **byte** and not by bits. There is no endian-ness in 1-byte data types such as character. They are stored as it is in a single byte.
 
-- Endian-ness property applies only to <mark class="hltr-red">multi-byte primitive</mark> data items. 
+- Endian-ness property applies only to multi-byte primitive data items. 
 - Endian-ness does not apply to derived data types such as strings, arrays or structs. So Endian-ness does not change the order of dervied data type. It only the changes the order of the multi-byte primitive data which are the elements inside the derived data type.
 
 > [!example] 

@@ -162,6 +162,9 @@ $$
 - $\mid A^n \mid = (\;\mid A \mid\;)^n$
 - Determinant evaluated across any row or column is same.
 - $\det(c \; A) = c^n\; \det(A), c \in \mathbb{R}$ and $n$ is the dimension of $A$.
+
+- determinant of diagonal matrix upper triangular or lower triangular matrix is the product of its principle diagonal elements.
+
 - If the columns of a matrix are LD set of vectors, then its determinant is 0. Since a column can be represented as a linear combination of other vectors, then the determinant can be operated to have two similar columns making its determinant 0.
 - If a matrix $A$ is singular, then $\det(A) = 0$.
 

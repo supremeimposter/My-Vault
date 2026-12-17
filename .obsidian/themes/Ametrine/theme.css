@@ -1,0 +1,1667 @@
+/*
+  Ametrine
+  A dark glass theme for Obsidian, violet by default, any tint you pick.
+  Version 1.0.4, MIT License.
+
+  Layout of this file
+  1. Style Settings
+  2. Shared tokens: type, radii, motion, glass recipe
+  3. Dark mode palette
+  4. Light mode palette
+  5. Presets: accent, font, glass tint
+  6. Workspace, tabs, sidebars, status bar
+  7. Editor typography
+  8. Properties, tags, code
+  9. Callouts
+  10. Tables and Bases
+  11. Graph view
+  12. Floating glass: modals, palette, menus, popovers, notices
+  13. Plugin support: Style Settings, Calendar
+  14. Mobile and tablet
+  15. Accessibility
+*/
+
+/* 1. Style Settings ------------------------------------------------------ */
+
+/* @settings
+name: Ametrine
+id: ametrine
+settings:
+  - id: am-heading-atmosphere
+    title: Atmosphere
+    type: heading
+    level: 2
+    collapsed: false
+  - id: am-preset
+    title: Glass preset
+    description: A ready-made tint. Ametrine Violet follows the tint picker below, so pick it to use your own colour
+    type: class-select
+    allowEmpty: false
+    default: am-preset-ametrine
+    options:
+      - label: Ametrine Violet
+        value: am-preset-ametrine
+      - label: Clear Glass
+        value: am-preset-clear
+      - label: Midnight Blue
+        value: am-preset-midnight
+      - label: Obsidian Smoke
+        value: am-preset-smoke
+      - label: Amethyst
+        value: am-preset-amethyst
+      - label: Emerald Dusk
+        value: am-preset-emerald
+  - id: am-tint
+    title: Glass tint
+    description: Any colour. Surfaces, hovers, tags and selection all follow it. A grey gives neutral glass. Used when the preset is Ametrine Violet
+    type: variable-color
+    format: hsl-split-decimal
+    opacity: false
+    default: '#552fd0'
+  - id: am-window-opacity
+    title: Glass opacity
+    description: From the clearest glass (0) to the darkest (0.8). Needs translucency on (Settings, Appearance)
+    type: variable-number-slider
+    default: 0.35
+    min: 0
+    max: 0.8
+    step: 0.01
+  - id: am-accent
+    title: Accent
+    description: Links, selection, checkboxes. Ice blue keeps the most contrast for colour-blind reading
+    type: class-select
+    allowEmpty: false
+    default: am-accent-ice
+    options:
+      - label: Ice blue
+        value: am-accent-ice
+      - label: Soft lilac
+        value: am-accent-lilac
+      - label: Warm amber
+        value: am-accent-amber
+      - label: Obsidian accent color
+        value: am-accent-obsidian
+  - id: am-blur
+    title: Glass blur
+    type: variable-number-slider
+    default: 24
+    min: 0
+    max: 48
+    step: 4
+    format: px
+  - id: am-heading-reading
+    title: Reading
+    type: heading
+    level: 2
+    collapsed: false
+  - id: am-font
+    title: Text font
+    type: class-select
+    allowEmpty: false
+    default: am-font-sans
+    options:
+      - label: Sans
+        value: am-font-sans
+      - label: Serif
+        value: am-font-serif
+      - label: Editorial (serif headings)
+        value: am-font-editorial
+  - id: am-line-width
+    title: Line width
+    description: Readable line length, in pixels
+    type: variable-number-slider
+    default: 740
+    min: 560
+    max: 1000
+    step: 20
+    format: px
+  - id: am-line-height
+    title: Line height
+    type: variable-number-slider
+    default: 1.62
+    min: 1.4
+    max: 1.9
+    step: 0.02
+*/
+
+/* 2. Shared tokens ------------------------------------------------------- */
+
+body {
+  /* Type */
+  --am-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --am-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", "Inter Variable", "Segoe UI Variable Display", system-ui, sans-serif;
+  --am-serif: "New York", "Iowan Old Style", "Source Serif 4", "Source Serif 4 Variable", Charter, Georgia, serif;
+  --am-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, "Cascadia Code", Consolas, monospace;
+
+  --font-interface-theme: var(--am-sans);
+  --font-text-theme: var(--am-sans);
+  --font-monospace-theme: var(--am-mono);
+
+  --am-line-width: 740px;
+  --am-line-height: 1.62;
+  --file-line-width: var(--am-line-width);
+  --line-height-normal: var(--am-line-height);
+  --line-height-tight: 1.3;
+  --p-spacing: 1.05rem;
+  --heading-spacing: 1.9em;
+
+  --font-semibold: 600;
+  --font-bold: 650;
+  --bold-weight: 640;
+
+  --inline-title-font: var(--am-display);
+  --inline-title-size: 2.05em;
+  --inline-title-weight: 660;
+  --inline-title-line-height: 1.12;
+  --inline-title-margin-bottom: 0.45em;
+
+  --h1-font: var(--am-display);
+  --h2-font: var(--am-display);
+  --h3-font: var(--am-sans);
+  --h1-size: 1.72em;
+  --h2-size: 1.38em;
+  --h3-size: 1.16em;
+  --h4-size: 1.02em;
+  --h5-size: 0.94em;
+  --h6-size: 0.88em;
+  --h1-weight: 650;
+  --h2-weight: 620;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.18;
+  --h2-line-height: 1.24;
+  --h3-line-height: 1.3;
+  --h4-line-height: 1.4;
+  --h5-line-height: 1.45;
+  --h6-line-height: 1.45;
+  --h1-letter-spacing: -0.025em;
+  --h2-letter-spacing: -0.02em;
+  --h3-letter-spacing: -0.012em;
+  --h4-letter-spacing: -0.006em;
+
+  /* Shape: one radius scale, nested radii step down */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --radius-xl: 18px;
+  --corner-shape: superellipse(1.4);
+  --am-radius-control: 8px;
+
+  /* Motion: one curve, three durations */
+  --am-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --am-fast: 120ms;
+  --am-mid: 180ms;
+  --am-slow: 240ms;
+
+  /* Glass recipe: fill, blur, rim light, drop */
+  --am-blur: 24px;
+  --am-saturate: 1.7;
+  --am-glass-filter: blur(var(--am-blur)) saturate(var(--am-saturate));
+  --blur-radius-s: calc(var(--am-blur) * 0.4);
+  --blur-radius-m: calc(var(--am-blur) * 0.7);
+  --blur-radius-l: var(--am-blur);
+  --blur-saturation: var(--am-saturate);
+  --blur-brightness: 1;
+  --menu-backdrop-filter: var(--am-glass-filter);
+  --prompt-backdrop-filter: var(--am-glass-filter);
+
+  --am-tint-h: 254;
+  --am-tint-s: 0.63;
+  /* how colourful the picked tint is, 1 at the default; scales every saturation below */
+  --am-k: calc(var(--am-tint-s) / 0.63);
+  --am-hue: var(--am-tint-h);
+  --am-window-opacity: 0.35;
+
+  /* Mapped Obsidian tokens (colour values live in the palettes) */
+  --background-primary: var(--am-base);
+  --background-primary-alt: var(--am-raised);
+  --background-secondary: var(--am-side-solid);
+  --background-secondary-alt: var(--am-raised);
+  --background-modifier-form-field: var(--am-field);
+  --background-modifier-form-field-hover: var(--am-field);
+  --background-modifier-border: var(--am-hairline);
+  --background-modifier-border-hover: var(--am-hairline-strong);
+  --background-modifier-border-focus: var(--am-accent);
+  --background-modifier-hover: var(--am-hover);
+  --background-modifier-active-hover: var(--am-active);
+  --background-modifier-message: var(--am-glass-fill-strong);
+  --divider-color: var(--am-hairline);
+  --divider-color-hover: var(--am-accent);
+
+  --text-normal: var(--am-text);
+  --text-muted: var(--am-text-muted);
+  --text-faint: var(--am-text-faint);
+  --text-accent: var(--am-accent);
+  --text-accent-hover: var(--am-accent-strong);
+  --text-on-accent: var(--am-on-accent);
+  --text-on-accent-inverted: var(--am-on-accent);
+  --text-selection: var(--am-selection);
+  --text-highlight-bg: var(--am-highlight);
+  --caret-color: var(--am-accent);
+
+  --interactive-normal: var(--am-raised-2);
+  --interactive-hover: var(--am-raised-3);
+  --interactive-accent: var(--am-accent);
+  --interactive-accent-hover: var(--am-accent-strong);
+  --interactive-accent-hsl: var(--am-accent-hsl);
+  --color-accent: var(--am-accent);
+  --color-accent-1: var(--am-accent-strong);
+  --color-accent-2: var(--am-accent-strong);
+
+  --icon-color: var(--am-text-muted);
+  --icon-color-hover: var(--am-text);
+  --icon-color-active: var(--am-accent);
+  --icon-color-focused: var(--am-text);
+  --icon-opacity: 0.9;
+  --icon-stroke: 1.75px;
+
+  --link-color: var(--am-accent);
+  --link-color-hover: var(--am-accent-strong);
+  --link-external-color: var(--am-accent);
+  --link-external-color-hover: var(--am-accent-strong);
+  --link-unresolved-color: var(--am-text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--am-text-faint);
+  --link-decoration: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+
+  --bold-color: var(--am-text-strong);
+  --italic-color: inherit;
+  --h1-color: var(--am-text-strong);
+  --h2-color: var(--am-text-strong);
+  --h3-color: var(--am-text-strong);
+  --h4-color: var(--am-text);
+  --h5-color: var(--am-text);
+  --h6-color: var(--am-text-muted);
+  --inline-title-color: var(--am-text-strong);
+
+  --hr-color: var(--am-hairline-strong);
+  --blockquote-border-color: var(--am-hairline-accent);
+  --blockquote-border-thickness: 2px;
+  --blockquote-color: var(--am-text-muted);
+  --list-marker-color: var(--am-text-faint);
+  --list-marker-color-hover: var(--am-text-muted);
+  --list-marker-color-collapsed: var(--am-accent);
+  --indentation-guide-color: var(--am-hairline);
+  --indentation-guide-color-active: var(--am-hairline-strong);
+  --collapse-icon-color: var(--am-text-faint);
+  --collapse-icon-color-collapsed: var(--am-accent);
+
+  --checkbox-radius: 5px;
+  --checkbox-size: 1.05em;
+  --checkbox-color: var(--am-accent);
+  --checkbox-color-hover: var(--am-accent-strong);
+  --checkbox-border-color: var(--am-text-faint);
+  --checkbox-border-color-hover: var(--am-text-muted);
+  --checkbox-marker-color: var(--am-on-accent);
+  --checklist-done-color: var(--am-text-muted);
+  --checklist-done-decoration: line-through solid var(--am-text-faint);
+
+  --tag-background: var(--am-tag-bg);
+  --tag-background-hover: var(--am-tag-bg-hover);
+  --tag-color: var(--am-tag-ink);
+  --tag-color-hover: var(--am-tag-ink);
+  --tag-border-width: 1px;
+  --tag-border-color: var(--am-tag-edge);
+  --tag-border-color-hover: var(--am-tag-edge);
+  --tag-radius: 999px;
+  --tag-padding-x: 0.62em;
+  --tag-padding-y: 0.14em;
+  --tag-size: 0.84em;
+  --tag-weight: 500;
+  --pill-background: var(--am-tag-bg);
+  --pill-background-hover: var(--am-tag-bg-hover);
+  --pill-border-color: var(--am-tag-edge);
+  --pill-border-color-hover: var(--am-tag-edge);
+  --pill-color: var(--am-tag-ink);
+  --pill-color-hover: var(--am-tag-ink);
+  --pill-color-remove: var(--am-text-faint);
+  --pill-color-remove-hover: var(--am-text);
+  --pill-radius: 999px;
+  --pill-weight: 500;
+
+  --code-background: var(--am-code-bg);
+  --code-normal: var(--am-text);
+  --code-size: 0.875em;
+  --code-radius: var(--radius-m);
+  --code-border-width: 1px;
+  --code-border-color: var(--am-hairline);
+  --code-comment: var(--am-text-faint);
+  --code-function: var(--am-syn-fn);
+  --code-keyword: var(--am-syn-key);
+  --code-string: var(--am-syn-str);
+  --code-value: var(--am-syn-num);
+  --code-property: var(--am-syn-prop);
+  --code-tag: var(--am-syn-prop);
+  --code-important: var(--am-syn-num);
+  --code-operator: var(--am-text-muted);
+  --code-punctuation: var(--am-text-muted);
+
+  --table-border-color: var(--am-hairline);
+  --table-header-background: var(--am-raised);
+  --table-header-background-hover: var(--am-raised-2);
+  --table-header-color: var(--am-text);
+  --table-header-weight: 600;
+  --table-row-background-hover: var(--am-hover);
+  --table-selection: var(--am-selection);
+
+  --metadata-background: var(--am-recess);
+  --metadata-border-color: var(--am-hairline);
+  --metadata-border-width: 1px;
+  --metadata-border-radius: var(--radius-l);
+  --metadata-padding: 6px 8px;
+  --metadata-divider-color: transparent;
+  --metadata-label-font: var(--am-mono);
+  --metadata-label-font-size: 0.78em;
+  --metadata-label-text-color: var(--am-text-muted);
+  --metadata-label-text-color-hover: var(--am-text);
+  --metadata-input-font-size: 0.9em;
+  --metadata-input-text-color: var(--am-text);
+  --metadata-property-background-hover: var(--am-hover);
+  --metadata-property-radius: var(--am-radius-control);
+  --metadata-property-radius-hover: var(--am-radius-control);
+  --metadata-property-radius-focus: var(--am-radius-control);
+
+  --nav-item-color: var(--am-text-muted);
+  --nav-item-color-hover: var(--am-text);
+  --nav-item-color-active: var(--am-text-strong);
+  --nav-item-color-selected: var(--am-text-strong);
+  --nav-item-background-hover: var(--am-hover);
+  --nav-item-background-active: var(--am-nav-active);
+  --nav-item-background-selected: var(--am-nav-active);
+  --nav-item-weight-active: 500;
+  --nav-item-radius: var(--am-radius-control);
+  --nav-heading-color: var(--am-text);
+  --nav-indentation-guide-color: var(--am-hairline);
+
+  --tab-background-active: var(--am-glass-fill-strong);
+  --tab-text-color: var(--am-text-faint);
+  --tab-text-color-focused: var(--am-text-muted);
+  --tab-text-color-focused-active: var(--am-text);
+  --tab-text-color-focused-active-current: var(--am-text-strong);
+  --tab-text-color-active: var(--am-text-muted);
+  --tab-outline-color: transparent;
+  --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --tab-radius: var(--am-radius-control);
+  --tab-radius-active: var(--am-radius-control);
+  --tab-curve: 0px;
+  --tab-font-weight: 500;
+  --tab-container-background: transparent;
+  --tab-switcher-background: var(--am-canvas);
+
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --titlebar-border-color: var(--am-hairline);
+  --status-bar-background: var(--am-glass-fill);
+  --status-bar-border-color: var(--am-hairline);
+  --status-bar-text-color: var(--am-text-muted);
+  --status-bar-radius: var(--radius-m) 0 0 0;
+
+  --modal-background: var(--am-glass-fill-strong);
+  --modal-border-color: var(--am-glass-edge);
+  --modal-border-width: 1px;
+  --modal-radius: var(--radius-xl);
+  --modal-shadow: var(--am-glass-shadow-l);
+  --prompt-background: var(--am-glass-fill-strong);
+  --prompt-border-color: var(--am-glass-edge);
+  --prompt-border-width: 1px;
+  --menu-background: var(--am-glass-fill-strong);
+  --menu-border-color: var(--am-glass-edge);
+  --menu-border-width: 1px;
+  --menu-radius: var(--radius-l);
+  --menu-shadow: var(--am-glass-shadow);
+  --tooltip-background: var(--am-glass-fill-strong);
+  --tooltip-color: var(--am-text);
+  --tooltip-radius: var(--am-radius-control);
+  --settings-background: var(--am-glass-fill-strong);
+  --setting-items-background: var(--am-recess);
+  --setting-items-border-color: var(--am-hairline);
+  --setting-items-radius: var(--radius-l);
+  --setting-items-divider-color: var(--am-hairline);
+  --search-result-background: transparent;
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--am-scroll-thumb);
+  --scrollbar-active-thumb-bg: var(--am-scroll-thumb-active);
+  --scrollbar-radius: 999px;
+
+  --toggle-thumb-color: #ffffff;
+  --slider-track-background: var(--am-raised-3);
+
+  --callout-radius: var(--radius-m);
+  --callout-border-width: 0px;
+  --callout-padding: 12px 16px 12px 18px;
+  --callout-title-weight: 600;
+  --callout-title-size: 0.95em;
+  --callout-content-padding: 2px 0 0 0;
+  --callout-blend-mode: normal;
+
+  --bases-table-header-background: var(--am-glass-fill);
+  --bases-table-header-background-hover: var(--am-hover);
+  --bases-table-header-color: var(--am-text-muted);
+  --bases-table-header-weight: 500;
+  --bases-table-border-color: var(--am-hairline);
+  --bases-table-row-background-hover: var(--am-hover);
+  --bases-table-cell-background-selected: var(--am-selection);
+  --bases-table-container-border-radius: var(--radius-l);
+  --bases-table-container-border-width: 1px;
+  --bases-cards-background: var(--am-raised);
+  --bases-cards-radius: var(--radius-l);
+  --bases-embed-border-color: var(--am-hairline);
+  --bases-embed-border-radius: var(--radius-l);
+
+  --graph-controls-width: 232px;
+
+  --embed-background: var(--am-recess);
+  --embed-border-start: 2px solid var(--am-hairline-accent);
+
+  --input-radius: var(--am-radius-control);
+  --button-radius: var(--am-radius-control);
+  --clickable-icon-radius: var(--radius-s);
+  --checkbox-margin-inline-start: 0.1em;
+
+  --workspace-background-translucent: var(--am-translucent);
+
+  /* Tabular figures wherever numbers line up */
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 3. Dark palette -------------------------------------------------------- */
+/* One tinted neutral ramp. --am-sat and --am-k follow the picked tint. */
+
+.theme-dark {
+  --am-sat: calc(35% * var(--am-tint-s));
+
+  /* One plane: canvas, sheet and sidebars share a single tone */
+  --am-canvas: hsl(var(--am-hue) calc(30% * var(--am-k)) 9%);
+  --am-base: var(--am-canvas);
+  --am-side: transparent;
+  --am-side-solid: var(--am-canvas);
+  --am-raised: hsl(var(--am-hue) var(--am-sat) 11.5%);
+  --am-raised-2: hsl(var(--am-hue) var(--am-sat) 15%);
+  --am-raised-3: hsl(var(--am-hue) var(--am-sat) 20%);
+  --am-recess: hsl(var(--am-hue) var(--am-sat) 10.5% / 0.7);
+  --am-field: hsl(var(--am-hue) var(--am-sat) 12.5%);
+  --am-code-bg: hsl(var(--am-hue) var(--am-sat) 10.5%);
+  /* Window glass: dark smoked violet at every opacity. macOS vibrancy behind
+     the window is a flat mid grey, so the glass darkens through alpha: even the
+     clearest setting keeps 0.55, and the darkest (0.8) keeps 0.91. */
+  --am-translucent: hsl(var(--am-hue) calc(50% * var(--am-k)) calc(8% - 3% * var(--am-window-opacity)) / calc(0.55 + 0.45 * var(--am-window-opacity)));
+  --am-sheen: radial-gradient(90% 60% at 0% 0%, hsl(var(--am-hue) calc(70% * var(--am-k)) 38% / 0.12), transparent 60%);
+  --am-window-rim: inset 0 1px 0 hsl(var(--am-hue) calc(100% * var(--am-k)) 89% / 0.08);
+  --am-sheet-glass: hsl(var(--am-hue) var(--am-sat) 5% / 0.22);
+  --am-code-glass: hsl(var(--am-hue) var(--am-sat) 3% / 0.3);
+  --am-inline-code: hsl(var(--am-hue) calc(40% * var(--am-k)) 85% / 0.08);
+
+  --am-hover: hsl(var(--am-hue) calc(40% * var(--am-k)) 80% / 0.07);
+  --am-active: hsl(var(--am-hue) calc(40% * var(--am-k)) 80% / 0.11);
+  --am-nav-active: hsl(var(--am-hue) calc(55% * var(--am-k)) 72% / 0.16);
+  --am-hairline: hsl(var(--am-hue) calc(30% * var(--am-k)) 85% / 0.09);
+  --am-hairline-strong: hsl(var(--am-hue) calc(30% * var(--am-k)) 85% / 0.16);
+  --am-hairline-accent: hsl(var(--am-hue) calc(60% * var(--am-k)) 75% / 0.45);
+  --am-divider: rgb(255 255 255 / 0.05);
+  --divider-color: var(--am-divider);
+  --titlebar-border-color: transparent;
+  --status-bar-background: transparent;
+  --status-bar-border-color: transparent;
+  --metadata-background: transparent;
+  --metadata-border-width: 0px;
+  --metadata-border-radius: 0px;
+  --table-header-background: transparent;
+  --table-header-background-hover: var(--am-hover);
+  --bases-table-header-background: transparent;
+  --bases-table-container-border-width: 0px;
+  --bases-table-container-border-radius: 0px;
+  --am-scroll-thumb: hsl(var(--am-hue) calc(20% * var(--am-k)) 80% / 0.14);
+  --am-scroll-thumb-active: hsl(var(--am-hue) calc(20% * var(--am-k)) 80% / 0.26);
+
+  --am-text-strong: hsl(var(--am-hue) calc(30% * var(--am-k)) 98%);
+  --am-text: hsl(var(--am-hue) calc(22% * var(--am-k)) 95%);
+  --am-text-muted: hsl(var(--am-hue) calc(18% * var(--am-k)) 81%);
+  --am-text-faint: hsl(var(--am-hue) calc(12% * var(--am-k)) 66%);
+
+  --am-selection: hsl(var(--am-hue) calc(80% * var(--am-k)) 66% / 0.3);
+  --am-highlight: hsl(44 95% 62% / 0.26);
+
+  --am-tag-bg: hsl(var(--am-hue) calc(45% * var(--am-k)) 70% / 0.12);
+  --am-tag-bg-hover: hsl(var(--am-hue) calc(45% * var(--am-k)) 70% / 0.2);
+  --am-tag-edge: hsl(var(--am-hue) calc(50% * var(--am-k)) 80% / 0.14);
+  --am-tag-ink: hsl(var(--am-hue) calc(70% * var(--am-k)) 88%);
+
+  /* Glass */
+  --am-glass-fill: hsl(var(--am-hue) var(--am-sat) 11% / 0.66);
+  --am-glass-fill-strong: hsl(var(--am-hue) var(--am-sat) 12% / 0.8);
+  --am-glass-edge: hsl(var(--am-hue) calc(40% * var(--am-k)) 88% / 0.12);
+  --am-rim: inset 0 1px 0 hsl(var(--am-hue) calc(70% * var(--am-k)) 96% / 0.09);
+  --am-glass-shadow: var(--am-rim), 0 2px 6px rgb(0 0 0 / 0.22), 0 16px 40px -8px rgb(0 0 0 / 0.5);
+  --am-glass-shadow-l: var(--am-rim), 0 4px 12px rgb(0 0 0 / 0.25), 0 32px 80px -16px rgb(0 0 0 / 0.65);
+  --am-glow: hsl(var(--am-hue) calc(70% * var(--am-k)) 50% / 0.2);
+  --am-glow-2: hsl(calc(var(--am-hue) + 22) calc(60% * var(--am-k)) 45% / 0.12);
+  --background-modifier-cover: hsl(var(--am-hue) calc(40% * var(--am-k)) 3% / 0.58);
+  --shadow-s: var(--am-glass-shadow);
+  --shadow-l: var(--am-glass-shadow-l);
+
+  /* Syntax: distinct lightness and hue, all above 7:1 on the code surface */
+  --am-syn-key: #c9b8ff;
+  --am-syn-fn: #8cc8ff;
+  --am-syn-str: #7fdcb6;
+  --am-syn-num: #f4c26b;
+  --am-syn-prop: #ff9f86;
+
+  /* Okabe-Ito harmonised semantics */
+  --am-ice: 140, 200, 255;
+  --am-mint: 76, 201, 160;
+  --am-amber: 242, 184, 75;
+  --am-vermilion: 242, 116, 87;
+  --am-lilac: 195, 180, 255;
+  --am-slate: 168, 162, 186;
+
+  --text-error: rgb(var(--am-vermilion));
+  --text-warning: rgb(var(--am-amber));
+  --text-success: rgb(var(--am-mint));
+  --background-modifier-error: rgb(var(--am-vermilion));
+  --background-modifier-success: rgb(var(--am-mint));
+
+  --graph-node: hsl(var(--am-hue) calc(22% * var(--am-k)) 78%);
+  --graph-node-unresolved: hsl(var(--am-hue) calc(10% * var(--am-k)) 46%);
+  --graph-node-focused: var(--am-accent);
+  --graph-node-tag: rgb(var(--am-amber));
+  --graph-node-attachment: rgb(var(--am-mint));
+  --graph-line: hsl(var(--am-hue) calc(30% * var(--am-k)) 70% / 0.26);
+  --graph-text: var(--am-text-muted);
+}
+
+
+/* 4. Light palette ------------------------------------------------------- */
+/* Cool pearl glass with a lavender cast. */
+
+.theme-light {
+  --am-sat: calc(38% * var(--am-tint-s));
+
+  --am-canvas: hsl(var(--am-hue) var(--am-sat) 93%);
+  --am-base: hsl(var(--am-hue) calc(30% * var(--am-k)) 99.2%);
+  --am-side: transparent;
+  --am-side-solid: hsl(var(--am-hue) var(--am-sat) 94.5%);
+  --am-raised: hsl(var(--am-hue) var(--am-sat) 96%);
+  --am-raised-2: hsl(var(--am-hue) var(--am-sat) 93%);
+  --am-raised-3: hsl(var(--am-hue) var(--am-sat) 88%);
+  --am-recess: hsl(var(--am-hue) var(--am-sat) 96.5% / 0.75);
+  --am-field: hsl(0 0% 100%);
+  --am-code-bg: hsl(var(--am-hue) var(--am-sat) 96.5%);
+  --am-translucent: hsl(var(--am-hue) var(--am-sat) 97% / calc(0.16 + var(--am-window-opacity)));
+  --am-sheen: none;
+  --am-window-rim: none;
+  --am-sheet-glass: hsl(var(--am-hue) calc(30% * var(--am-k)) 99.2% / 0.34);
+  --am-code-glass: hsl(var(--am-hue) var(--am-sat) 99% / 0.42);
+  --am-inline-code: var(--am-raised-2);
+
+  --am-hover: hsl(var(--am-hue) calc(30% * var(--am-k)) 30% / 0.06);
+  --am-active: hsl(var(--am-hue) calc(30% * var(--am-k)) 30% / 0.1);
+  --am-nav-active: hsl(var(--am-hue) calc(60% * var(--am-k)) 55% / 0.13);
+  --am-hairline: hsl(var(--am-hue) calc(25% * var(--am-k)) 20% / 0.1);
+  --am-hairline-strong: hsl(var(--am-hue) calc(25% * var(--am-k)) 20% / 0.17);
+  --am-hairline-accent: hsl(var(--am-hue) calc(50% * var(--am-k)) 50% / 0.45);
+  --am-scroll-thumb: hsl(var(--am-hue) calc(20% * var(--am-k)) 20% / 0.16);
+  --am-scroll-thumb-active: hsl(var(--am-hue) calc(20% * var(--am-k)) 20% / 0.3);
+
+  --am-text-strong: hsl(var(--am-hue) calc(30% * var(--am-k)) 7%);
+  --am-text: hsl(var(--am-hue) calc(20% * var(--am-k)) 13%);
+  --am-text-muted: hsl(var(--am-hue) calc(10% * var(--am-k)) 33%);
+  --am-text-faint: hsl(var(--am-hue) calc(8% * var(--am-k)) 45%);
+
+  --am-selection: hsl(var(--am-hue) calc(85% * var(--am-k)) 62% / 0.24);
+  --am-highlight: hsl(45 100% 55% / 0.38);
+
+  --am-tag-bg: hsl(var(--am-hue) calc(60% * var(--am-k)) 55% / 0.1);
+  --am-tag-bg-hover: hsl(var(--am-hue) calc(60% * var(--am-k)) 55% / 0.16);
+  --am-tag-edge: hsl(var(--am-hue) calc(50% * var(--am-k)) 45% / 0.16);
+  --am-tag-ink: hsl(var(--am-hue) calc(45% * var(--am-k)) 30%);
+
+  --am-glass-fill: hsl(var(--am-hue) calc(30% * var(--am-k)) 98.5% / 0.66);
+  --am-glass-fill-strong: hsl(var(--am-hue) calc(30% * var(--am-k)) 99% / 0.8);
+  --am-glass-edge: hsl(var(--am-hue) calc(25% * var(--am-k)) 25% / 0.12);
+  --am-rim: inset 0 1px 0 rgb(255 255 255 / 0.85);
+  --am-glass-shadow: var(--am-rim), 0 1px 3px hsl(var(--am-hue) calc(30% * var(--am-k)) 20% / 0.08), 0 14px 36px -10px hsl(var(--am-hue) calc(30% * var(--am-k)) 20% / 0.22);
+  --am-glass-shadow-l: var(--am-rim), 0 2px 8px hsl(var(--am-hue) calc(30% * var(--am-k)) 20% / 0.08), 0 28px 70px -18px hsl(var(--am-hue) calc(30% * var(--am-k)) 20% / 0.32);
+  --am-glow: hsl(var(--am-hue) calc(80% * var(--am-k)) 80% / 0.26);
+  --am-glow-2: hsl(calc(var(--am-hue) - 40) calc(70% * var(--am-k)) 85% / 0.35);
+  --background-modifier-cover: hsl(var(--am-hue) calc(20% * var(--am-k)) 30% / 0.2);
+  --shadow-s: var(--am-glass-shadow);
+  --shadow-l: var(--am-glass-shadow-l);
+
+  --am-syn-key: #5b3fc4;
+  --am-syn-fn: #1859a8;
+  --am-syn-str: #0b7a55;
+  --am-syn-num: #8a5100;
+  --am-syn-prop: #b23a1f;
+
+  --am-ice: 28, 96, 176;
+  --am-mint: 11, 122, 85;
+  --am-amber: 150, 92, 0;
+  --am-vermilion: 192, 62, 36;
+  --am-lilac: 94, 71, 199;
+  --am-slate: 96, 90, 112;
+
+  --text-error: rgb(var(--am-vermilion));
+  --text-warning: rgb(var(--am-amber));
+  --text-success: rgb(var(--am-mint));
+  --background-modifier-error: rgb(var(--am-vermilion));
+  --background-modifier-success: rgb(var(--am-mint));
+
+  --graph-node: hsl(var(--am-hue) calc(15% * var(--am-k)) 38%);
+  --graph-node-unresolved: hsl(var(--am-hue) calc(8% * var(--am-k)) 66%);
+  --graph-node-focused: var(--am-accent);
+  --graph-node-tag: rgb(var(--am-amber));
+  --graph-node-attachment: rgb(var(--am-mint));
+  --graph-line: hsl(var(--am-hue) calc(25% * var(--am-k)) 30% / 0.22);
+  --graph-text: var(--am-text-muted);
+}
+
+
+/* 5. Presets ------------------------------------------------------------- */
+
+/* Accent. Ice blue is the default when Style Settings is not installed. */
+.theme-dark {
+  --am-accent: #8cc8ff;
+  --am-accent-strong: #b8ddff;
+  --am-accent-hsl: 209, 100%, 77%;
+  --am-on-accent: #0b1626;
+}
+.theme-light {
+  --am-accent: #1c60b0;
+  --am-accent-strong: #134a8a;
+  --am-accent-hsl: 213, 73%, 40%;
+  --am-on-accent: #ffffff;
+}
+.theme-dark.am-accent-lilac {
+  --am-accent: #c9b8ff;
+  --am-accent-strong: #ddd2ff;
+  --am-accent-hsl: 254, 100%, 86%;
+  --am-on-accent: #180f33;
+}
+.theme-light.am-accent-lilac {
+  --am-accent: #5b3fc4;
+  --am-accent-strong: #462f9e;
+  --am-accent-hsl: 252, 51%, 51%;
+  --am-on-accent: #ffffff;
+}
+.theme-dark.am-accent-amber {
+  --am-accent: #f2b84b;
+  --am-accent-strong: #f7cf80;
+  --am-accent-hsl: 39, 87%, 62%;
+  --am-on-accent: #241600;
+}
+.theme-light.am-accent-amber {
+  --am-accent: #8a5100;
+  --am-accent-strong: #6c3f00;
+  --am-accent-hsl: 35, 100%, 27%;
+  --am-on-accent: #ffffff;
+}
+.am-accent-obsidian {
+  --am-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --am-accent-strong: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) * 1.15));
+  --am-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+  --am-on-accent: #ffffff;
+}
+
+/* Fonts */
+body.am-font-serif {
+  --font-text: var(--am-serif);
+  --h1-font: var(--am-serif);
+  --h2-font: var(--am-serif);
+  --h3-font: var(--am-serif);
+  --inline-title-font: var(--am-serif);
+  --h1-letter-spacing: -0.01em;
+  --h2-letter-spacing: -0.008em;
+  --h3-letter-spacing: 0;
+}
+body.am-font-editorial {
+  --h1-font: var(--am-serif);
+  --h2-font: var(--am-serif);
+  --h3-font: var(--am-serif);
+  --inline-title-font: var(--am-serif);
+  --inline-title-weight: 600;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h1-letter-spacing: -0.012em;
+  --h2-letter-spacing: -0.008em;
+  --h3-letter-spacing: 0;
+}
+
+/* The system preference for reduced transparency */
+@media (prefers-reduced-transparency: reduce) {
+  body.theme-dark,
+  body.theme-light {
+    --am-glass-filter: none;
+    --menu-backdrop-filter: none;
+    --prompt-backdrop-filter: none;
+    --am-glass-fill: var(--am-raised);
+    --am-glass-fill-strong: var(--am-raised);
+    --am-recess: var(--am-raised);
+  }
+}
+
+/* Glass presets. They outrank the tint picker; Ametrine Violet has no
+   rule, so the picker (default violet) decides. */
+body.css-settings-manager.am-preset-clear, body.am-preset-clear { --am-tint-h: 220; --am-tint-s: 0.14; }
+body.css-settings-manager.am-preset-midnight, body.am-preset-midnight { --am-tint-h: 222; --am-tint-s: 0.72; }
+body.css-settings-manager.am-preset-smoke, body.am-preset-smoke { --am-tint-h: 250; --am-tint-s: 0; }
+body.css-settings-manager.am-preset-amethyst, body.am-preset-amethyst { --am-tint-h: 282; --am-tint-s: 0.74; }
+body.css-settings-manager.am-preset-emerald, body.am-preset-emerald { --am-tint-h: 158; --am-tint-s: 0.55; }
+
+/* 6. Workspace ----------------------------------------------------------- */
+
+/* The canvas. Dark mode is one plane: a single tone on the window and
+   every pane, header and sidebar above it clear. Light mode keeps a soft
+   glow and a sheet for the note. */
+body:not(.is-translucent) .app-container,
+body:not(.is-translucent).is-mobile .app-container {
+  background-color: var(--am-canvas);
+}
+body.theme-light:not(.is-translucent) .app-container {
+  background-image:
+    radial-gradient(120% 70% at 0% 0%, var(--am-glow), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, var(--am-glow-2), transparent 65%);
+}
+body:not(.is-translucent) .workspace {
+  background-color: transparent;
+}
+
+/* macOS translucency: the desktop shows through the whole window.
+   One low-alpha violet tint on the window and nothing painted above it.
+   backdrop-filter cannot sample the OS vibrancy layer, so floating glass
+   (menus, palette, modals) keeps its own fill. */
+body.is-translucent:not(.is-fullscreen) .app-container {
+  background-color: var(--am-translucent);
+  background-image: var(--am-sheen);
+  box-shadow: var(--am-window-rim);
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.is-translucent:not(.is-fullscreen) .app-container {
+    background-color: var(--am-canvas);
+    background-image: none;
+  }
+}
+
+/* No backdrop-filter while the window is translucent. On macOS one
+   backdrop-filter anywhere in a transparent window makes Chromium stop
+   clearing redrawn areas, so old pixels pile up: text ghosts, trails
+   behind the pointer, a closed graph still showing behind a note.
+   Floating surfaces get a near-solid fill instead. */
+body.is-translucent.theme-dark,
+body.is-translucent.theme-light {
+  --am-glass-filter: none;
+  --menu-backdrop-filter: none;
+  --prompt-backdrop-filter: none;
+  --suggestion-backdrop-filter: none;
+}
+@media (prefers-reduced-transparency: no-preference) {
+  body.is-translucent.theme-dark {
+    --am-glass-fill: hsl(var(--am-hue) var(--am-sat) 13% / 0.94);
+    --am-glass-fill-strong: hsl(var(--am-hue) var(--am-sat) 13% / 0.97);
+  }
+  body.is-translucent.theme-light {
+    --am-glass-fill: hsl(var(--am-hue) var(--am-sat) 98% / 0.94);
+    --am-glass-fill-strong: hsl(var(--am-hue) var(--am-sat) 98% / 0.97);
+  }
+}
+/* Text stays sharp over a bright desktop */
+body.theme-dark.is-translucent .workspace {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
+}
+@media (prefers-reduced-transparency: no-preference) {
+  body.is-translucent:not(.is-fullscreen) {
+    --code-background: var(--am-code-glass);
+    --status-bar-background: transparent;
+    --status-bar-border-color: transparent;
+  }
+  body.is-translucent:not(.is-fullscreen) .workspace {
+    --background-primary: transparent;
+    --background-secondary: transparent;
+  }
+  body.theme-light.is-translucent:not(.is-fullscreen) .workspace-split.mod-root {
+    --am-base: var(--am-sheet-glass);
+  }
+}
+
+/* Every pane surface is clear, so the window tone is the only fill */
+body.theme-dark .workspace,
+body.is-translucent .workspace {
+  --background-primary: transparent;
+  --background-secondary: transparent;
+  /* Obsidian resolves these on body, so the focused view header would keep an opaque fill */
+  --file-header-background: transparent;
+  --file-header-background-focused: transparent;
+}
+body.theme-dark .workspace :is(.workspace-split, .workspace-tabs, .workspace-tab-container, .workspace-leaf, .workspace-leaf-content, .workspace-tab-header-container, .view-header, .view-content, .markdown-source-view, .markdown-preview-view, .markdown-reading-view, .cm-editor, .cm-scroller, .cm-gutters, .metadata-container),
+body.is-translucent .workspace :is(.workspace-leaf-content, .view-header, .view-content, .markdown-source-view, .markdown-preview-view, .cm-editor, .cm-scroller, .metadata-container) {
+  background-color: transparent;
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--am-side);
+}
+.workspace-split.mod-left-split > .workspace-leaf-resize-handle,
+.workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+  transition: background-color var(--am-fast) ease-out;
+}
+.workspace-ribbon.mod-left {
+  background-color: var(--am-side);
+  border-color: var(--divider-color);
+}
+.workspace-split.mod-left-split .workspace-tabs .workspace-leaf,
+.workspace-split.mod-right-split .workspace-tabs .workspace-leaf,
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-right-split .workspace-leaf-content,
+.workspace-split.mod-left-split .view-content,
+.workspace-split.mod-right-split .view-content {
+  background-color: transparent;
+}
+.mod-left-split .workspace-tab-header-container,
+.mod-right-split .workspace-tab-header-container,
+.workspace-sidedock-vault-profile {
+  background-color: transparent;
+}
+
+/* Main pane. Dark: flush on the plane. Light: a sheet on the canvas. */
+.workspace-split.mod-root,
+.workspace-split.mod-root .workspace-tabs,
+.workspace-split.mod-root .workspace-tab-header-container {
+  background-color: transparent;
+}
+body.theme-light:not(.is-mobile) .workspace-split.mod-root .workspace-tab-container {
+  background-color: var(--am-base);
+  border: 1px solid var(--am-glass-edge);
+  border-radius: var(--radius-l);
+  corner-shape: var(--corner-shape);
+  box-shadow: var(--am-rim), 0 8px 30px -14px hsl(var(--am-hue) calc(30% * var(--am-k)) 20% / 0.25);
+  margin: 0 6px 6px 0;
+  overflow: hidden;
+}
+body.theme-light:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-top-left-space) .workspace-tab-container {
+  margin-inline-start: 6px;
+}
+body.theme-light .workspace-split.mod-root .view-header {
+  background-color: var(--am-base);
+}
+.workspace-split.mod-root .view-header {
+  border-bottom: 1px solid transparent;
+}
+.view-header-title,
+.view-header-breadcrumb {
+  color: var(--am-text-muted);
+}
+.view-header-title {
+  color: var(--am-text);
+  font-weight: 500;
+}
+
+/* Tabs: a quiet pill marks the open note */
+.workspace .mod-root .workspace-tab-header-container {
+  padding-inline: 6px;
+}
+.workspace .mod-root .workspace-tab-header-container-inner {
+  gap: 2px;
+  padding-block: 4px 5px;
+}
+.workspace .mod-root .workspace-tab-header {
+  border-radius: var(--am-radius-control);
+  corner-shape: var(--corner-shape);
+  transition: background-color var(--am-fast) ease-out, color var(--am-fast) ease-out, box-shadow var(--am-mid) var(--am-ease);
+}
+.workspace .mod-root .workspace-tab-header::before,
+.workspace .mod-root .workspace-tab-header::after {
+  display: none;
+}
+.workspace .mod-root .workspace-tab-header:not(.is-active):hover {
+  background-color: var(--am-hover);
+}
+.workspace .mod-root .workspace-tab-header.is-active {
+  background-color: var(--am-active);
+  box-shadow: var(--am-rim);
+}
+.theme-light .workspace .mod-root .workspace-tab-header.is-active {
+  background-color: var(--am-glass-fill-strong);
+  box-shadow: var(--am-rim), 0 0 0 1px var(--am-glass-edge), 0 4px 14px -6px rgb(0 0 0 / 0.35);
+}
+.workspace .mod-root .workspace-tab-header .workspace-tab-header-inner {
+  border-radius: inherit;
+}
+.workspace .mod-root .workspace-tab-header .workspace-tab-header-inner::after {
+  display: none;
+}
+.workspace-tab-header-inner-title {
+  letter-spacing: -0.003em;
+}
+
+/* Sidebar tab icons and nav */
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.mod-left-split .workspace-tab-header.is-active,
+.mod-right-split .workspace-tab-header.is-active {
+  color: var(--am-text-strong);
+}
+.mod-left-split .workspace-tab-header.is-active,
+.mod-right-split .workspace-tab-header.is-active {
+  background-color: var(--am-active);
+  box-shadow: var(--am-rim);
+}
+.nav-files-container,
+.tree-item-self {
+  font-size: var(--font-ui-small);
+}
+.tree-item-self,
+.nav-file-title,
+.nav-folder-title {
+  transition: background-color var(--am-fast) ease-out, color var(--am-fast) ease-out;
+}
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  box-shadow: var(--am-rim);
+}
+.nav-folder.mod-root > .nav-folder-title .nav-folder-title-content {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.tree-item-flair,
+.nav-file-tag {
+  font-variant-numeric: tabular-nums;
+}
+.nav-file-tag {
+  font-family: var(--am-mono);
+  font-size: 0.72em;
+  color: var(--am-text-faint);
+  background: transparent;
+  border: 1px solid var(--am-hairline-strong);
+}
+.side-dock-ribbon-action,
+.clickable-icon {
+  transition: background-color var(--am-fast) ease-out, color var(--am-fast) ease-out;
+}
+.clickable-icon.is-active,
+.clickable-icon.mod-active {
+  background-color: var(--am-active);
+}
+
+/* Status bar: plain text on the plane, no blur (it is docked, not floating) */
+.status-bar {
+  font-variant-numeric: tabular-nums;
+}
+/* Scroll edge: the note fades out where the clear status bar sits over it,
+   so the two texts never collide. A mask, not a blur: nothing samples the backdrop. */
+body.theme-dark:not(.is-mobile) .workspace-split.mod-root :is(.markdown-source-view.mod-cm6 .cm-scroller, .markdown-preview-view) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 52px), transparent calc(100% - 8px));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 52px), transparent calc(100% - 8px));
+}
+.theme-light .status-bar {
+  box-shadow: var(--am-rim);
+}
+
+/* 7. Editor typography --------------------------------------------------- */
+
+.markdown-source-view,
+.markdown-preview-view {
+  font-optical-sizing: auto;
+}
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view {
+  padding-top: 28px;
+}
+.inline-title {
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4 {
+  text-wrap: balance;
+}
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  padding-bottom: 0.25em;
+}
+.markdown-rendered h2 {
+  margin-top: 2.2rem;
+}
+.markdown-rendered h5,
+.markdown-rendered h6,
+.HyperMD-header-5,
+.HyperMD-header-6 {
+  letter-spacing: 0.01em;
+}
+
+/* Links: underline as a shape cue, so a link never depends on colour */
+.markdown-rendered a,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-url {
+  text-underline-offset: 0.22em;
+}
+.markdown-rendered .internal-link,
+.markdown-rendered .external-link,
+.markdown-source-view.mod-cm6 .cm-underline {
+  --am-underline: underline solid color-mix(in srgb, var(--am-accent) 45%, transparent) 1px;
+  text-decoration: var(--am-underline);
+  transition: text-decoration-color var(--am-fast) ease-out, color var(--am-fast) ease-out;
+}
+.markdown-rendered .internal-link:hover,
+.markdown-rendered .external-link:hover,
+.markdown-source-view.mod-cm6 .cm-underline:hover {
+  --am-underline: underline solid currentColor 1px;
+  text-decoration: var(--am-underline);
+}
+.markdown-rendered .internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
+  --am-underline: underline dashed var(--am-text-faint) 1px;
+  text-decoration: var(--am-underline);
+}
+
+/* Highlights: a marker stroke, not a block */
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  background-color: var(--am-highlight);
+  color: inherit;
+  border-radius: 3px;
+  padding-inline: 1px;
+}
+
+/* Blockquote */
+.markdown-rendered blockquote {
+  padding-inline-start: 1em;
+}
+
+/* Horizontal rule: a hairline that fades at both ends */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .hr hr {
+  border: none;
+  height: 1px;
+  margin-block: 2rem;
+  background-image: linear-gradient(90deg, transparent, var(--am-hairline-strong) 15%, var(--am-hairline-strong) 85%, transparent);
+}
+
+/* Checkboxes */
+input[type="checkbox"] {
+  transition: background-color var(--am-fast) ease-out, border-color var(--am-fast) ease-out;
+}
+input[type="checkbox"]:active {
+  transform: scale(0.94);
+}
+
+/* Lists */
+.markdown-rendered ul > li::marker {
+  color: var(--list-marker-color);
+}
+
+/* Footnotes and small meta */
+.markdown-rendered .footnotes,
+.markdown-rendered sup {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 8. Properties, tags, code --------------------------------------------- */
+
+.metadata-container {
+  margin-block: 4px 20px;
+}
+.theme-light .metadata-container {
+  box-shadow: var(--am-rim);
+}
+.theme-dark .metadata-container {
+  --metadata-padding: 4px 0 10px;
+  border-bottom: 1px solid var(--am-divider);
+}
+.metadata-properties-heading {
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  color: var(--am-text-faint);
+  --text-normal: var(--am-text-faint);
+  padding-inline: 4px;
+}
+.metadata-property-key .metadata-property-icon {
+  color: var(--am-text-faint);
+}
+.metadata-property-key-input {
+  letter-spacing: 0;
+}
+.metadata-property-value {
+  font-variant-numeric: tabular-nums;
+}
+.metadata-add-button {
+  color: var(--am-text-faint);
+}
+
+.cm-hashtag,
+a.tag {
+  font-weight: 500;
+  letter-spacing: 0.002em;
+}
+
+/* Inline code */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting-code) {
+  background-color: var(--am-inline-code);
+  border: 1px solid var(--am-hairline);
+  border-radius: 5px;
+  padding: 0.08em 0.36em;
+  overflow-wrap: anywhere;
+  font-size: 0.86em;
+  color: var(--am-text-strong);
+}
+
+/* Code blocks: a recessed glass slab */
+.markdown-rendered pre {
+  border: 1px solid var(--am-hairline);
+  box-shadow: var(--am-rim);
+  padding: 14px 16px;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  border-inline: 1px solid var(--am-hairline);
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  border-top: 1px solid var(--am-hairline);
+  border-start-start-radius: var(--code-radius);
+  border-start-end-radius: var(--code-radius);
+  padding-top: 8px;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--am-hairline);
+  border-end-start-radius: var(--code-radius);
+  border-end-end-radius: var(--code-radius);
+  padding-bottom: 8px;
+}
+.markdown-rendered code,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  font-variant-ligatures: none;
+}
+.markdown-rendered .copy-code-button {
+  border-radius: var(--radius-s);
+  background-color: var(--am-raised-2);
+  color: var(--am-text-muted);
+}
+
+/* 9. Callouts ----------------------------------------------------------- */
+/* A 3px accent bar, a faint wash, and the callout's icon as the second cue. */
+
+.callout {
+  --callout-color: var(--am-slate);
+  background-color: rgba(var(--callout-color), 0.03);
+  border: none;
+  border-inline-start: 3px solid rgb(var(--callout-color));
+  mix-blend-mode: normal;
+}
+.callout-title {
+  color: rgb(var(--callout-color));
+  gap: 8px;
+  letter-spacing: -0.003em;
+}
+.callout-title-inner {
+  font-weight: var(--callout-title-weight);
+}
+.callout-content {
+  color: var(--am-text);
+  /* room for an inline code chip that wraps at the edge, so no stray scrollbar */
+  padding-inline-end: 8px;
+  margin-inline-end: -8px;
+}
+.callout-content > :first-child {
+  margin-top: 0.3em;
+}
+.callout-content > :last-child {
+  margin-bottom: 0.15em;
+}
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="todo"] {
+  --callout-color: var(--am-ice);
+}
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"],
+.callout[data-callout="example"] {
+  --callout-color: var(--am-lilac);
+}
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"],
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  --callout-color: var(--am-mint);
+}
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"],
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: var(--am-amber);
+}
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+  --callout-color: var(--am-vermilion);
+}
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  --callout-color: var(--am-slate);
+}
+
+/* 10. Tables and Bases -------------------------------------------------- */
+
+.markdown-rendered table {
+  font-variant-numeric: tabular-nums;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.theme-light .markdown-rendered table {
+  border: 1px solid var(--am-hairline);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+.markdown-rendered th,
+.markdown-rendered td {
+  border: none;
+  border-bottom: 1px solid var(--am-hairline);
+  padding: 8px 14px;
+}
+.markdown-rendered tr:last-child td {
+  border-bottom: none;
+}
+.markdown-rendered th {
+  background-color: var(--table-header-background);
+  border-bottom-color: var(--am-hairline-strong);
+  font-size: 0.86em;
+  font-weight: 600;
+  color: var(--am-text-muted);
+  letter-spacing: 0.005em;
+}
+.markdown-rendered tbody tr {
+  transition: background-color var(--am-fast) ease-out;
+}
+.markdown-rendered tbody tr:hover {
+  background-color: var(--am-hover);
+}
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  border-radius: var(--radius-m);
+}
+
+/* Hub notes (cssclasses: hub): full width, roomy rows */
+.hub table {
+  width: 100%;
+}
+.hub table th {
+  font-size: 0.8em;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+.hub table td {
+  padding: 10px 14px;
+  vertical-align: top;
+}
+
+.bases-view,
+.bases-table-container {
+  font-variant-numeric: tabular-nums;
+}
+.theme-dark .bases-table-container {
+  background-color: transparent;
+}
+/* The sticky header is docked in a scrolling pane: no blur. It carries the
+   window tone so rows pass under it, and goes clear when the desktop shows through. */
+.bases-thead,
+.bases-table-container .bases-thead {
+  background-color: var(--am-canvas);
+}
+body.is-translucent .bases-thead,
+body.is-translucent .bases-table-container .bases-thead {
+  background-color: transparent;
+}
+.bases-td,
+.bases-table-cell {
+  transition: background-color var(--am-fast) ease-out;
+}
+.bases-toolbar {
+  border-bottom: 1px solid var(--am-hairline);
+}
+.bases-toolbar-item .text-button-label,
+.bases-toolbar-result-count {
+  color: var(--am-text-muted);
+}
+
+/* 11. Graph view ------------------------------------------------------- */
+/* The graph sits on the same plane as every other pane. */
+
+.workspace-leaf-content[data-type="graph"],
+.workspace-leaf-content[data-type="localgraph"] .view-content,
+.workspace-leaf-content[data-type="graph"] .view-header,
+.workspace-leaf-content[data-type="graph"] .view-content {
+  background: transparent;
+}
+.graph-controls {
+  background-color: var(--am-glass-fill);
+  -webkit-backdrop-filter: var(--am-glass-filter);
+  backdrop-filter: var(--am-glass-filter);
+  border: 1px solid var(--am-glass-edge);
+  box-shadow: var(--am-glass-shadow);
+  border-radius: var(--radius-l);
+}
+.graph-controls.is-close {
+  background-color: var(--am-glass-fill);
+  border: 1px solid var(--am-glass-edge);
+}
+.graph-controls .tree-item-self {
+  font-weight: 500;
+}
+.graph-control-section .setting-item-name {
+  color: var(--am-text-muted);
+}
+
+/* 12. Floating glass --------------------------------------------------- */
+
+.modal,
+.prompt,
+.menu,
+.suggestion-container,
+.popover.hover-popover,
+.notice,
+.tooltip,
+.mod-search-suggestion,
+.document-search-container {
+  -webkit-backdrop-filter: var(--am-glass-filter);
+  backdrop-filter: var(--am-glass-filter);
+}
+.modal,
+.prompt {
+  background-color: var(--am-glass-fill-strong);
+  border: 1px solid var(--am-glass-edge);
+  box-shadow: var(--am-glass-shadow-l);
+}
+.modal-title {
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+.prompt {
+  border-radius: var(--radius-xl);
+}
+.prompt-input-container {
+  border-bottom: 1px solid var(--am-hairline);
+}
+.prompt-input-container input.prompt-input {
+  font-size: 1.05em;
+  letter-spacing: -0.005em;
+}
+.suggestion-item {
+  border-radius: var(--am-radius-control);
+  transition: background-color var(--am-fast) ease-out;
+}
+.suggestion-item.is-selected {
+  background-color: var(--am-nav-active);
+  box-shadow: var(--am-rim);
+}
+.suggestion-highlight {
+  color: var(--am-text-strong);
+  font-weight: 600;
+  --am-underline: underline solid color-mix(in srgb, var(--am-accent) 60%, transparent);
+  text-decoration: var(--am-underline);
+  text-underline-offset: 0.2em;
+}
+.prompt-instructions {
+  border-top: 1px solid var(--am-hairline);
+  color: var(--am-text-faint);
+}
+.prompt-instruction-command,
+kbd,
+.setting-hotkey {
+  font-family: var(--am-mono);
+  font-size: 0.82em;
+  background-color: var(--am-raised-2);
+  border: 1px solid var(--am-hairline-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0 0.4em;
+  color: var(--am-text-muted);
+}
+
+.menu {
+  background-color: var(--am-glass-fill-strong);
+  box-shadow: var(--am-glass-shadow);
+}
+.menu-item {
+  border-radius: var(--radius-s);
+}
+.menu-item.selected:not(.is-disabled):not(.is-label),
+.menu-item:hover:not(.is-disabled):not(.is-label) {
+  background-color: var(--am-nav-active);
+}
+.popover.hover-popover {
+  background-color: var(--am-glass-fill-strong);
+  border: 1px solid var(--am-glass-edge);
+  box-shadow: var(--am-glass-shadow-l);
+  border-radius: var(--radius-l);
+}
+.popover.hover-popover .markdown-embed {
+  background-color: transparent;
+}
+.notice {
+  background-color: var(--am-glass-fill-strong);
+  border: 1px solid var(--am-glass-edge);
+  box-shadow: var(--am-glass-shadow);
+  color: var(--am-text);
+  border-radius: var(--radius-m);
+}
+.tooltip {
+  border: 1px solid var(--am-glass-edge);
+  box-shadow: var(--am-glass-shadow);
+  font-weight: 500;
+}
+.document-search-container {
+  background-color: var(--am-glass-fill);
+  border-bottom: 1px solid var(--am-hairline);
+}
+
+/* Settings */
+.vertical-tab-header {
+  background-color: var(--am-side);
+}
+.vertical-tab-nav-item {
+  border-radius: var(--am-radius-control);
+}
+.vertical-tab-nav-item.is-active {
+  background-color: var(--am-nav-active);
+  color: var(--am-text-strong);
+  box-shadow: var(--am-rim);
+}
+.vertical-tab-content-container,
+.vertical-tab-content {
+  background-color: transparent;
+}
+
+/* Buttons and fields */
+button,
+.dropdown,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="email"],
+input[type="date"],
+input[type="datetime-local"],
+textarea {
+  transition: background-color var(--am-fast) ease-out, border-color var(--am-fast) ease-out, box-shadow var(--am-fast) ease-out;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+button.mod-cta {
+  background-color: var(--am-accent);
+  color: var(--am-on-accent);
+  font-weight: 600;
+}
+button.mod-cta:hover {
+  background-color: var(--am-accent-strong);
+}
+button:focus-visible,
+.clickable-icon:focus-visible {
+  outline: 2px solid var(--am-accent);
+  outline-offset: 1px;
+}
+
+/* 13. Plugins ---------------------------------------------------------- */
+
+/* Calendar: clear on the plane, today in the accent with weight and an
+   underline, the open day as a quiet ring rather than a solid block */
+#calendar-container {
+  --color-background-heading: transparent;
+  --color-background-day: transparent;
+  --color-background-weeknum: transparent;
+  --color-background-weekend: transparent;
+  --color-text-heading: var(--am-text-faint);
+  --color-text-weeknum: var(--am-text-faint);
+  --color-text-today: var(--am-accent);
+  font-variant-numeric: tabular-nums;
+}
+#calendar-container .day.today {
+  font-weight: 700;
+  --am-underline: underline solid currentColor 2px;
+  text-decoration: var(--am-underline);
+  text-underline-offset: 3px;
+}
+#calendar-container .day.active,
+#calendar-container .day.active.today {
+  color: var(--am-text-strong);
+  background-color: var(--am-nav-active);
+  box-shadow: inset 0 0 0 1px var(--am-hairline-accent);
+}
+#calendar-container .day.active:hover {
+  background-color: var(--am-active);
+}
+
+/* Canvas cards stay readable over a clear pane */
+.theme-dark .canvas-node-container {
+  background-color: var(--am-glass-fill);
+}
+
+/* Style Settings: quiet section headings */
+.style-settings-heading {
+  border-bottom-color: var(--am-hairline);
+}
+
+/* Dataview tables share the Markdown table look */
+.table-view-table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 14. Mobile and tablet ------------------------------------------------ */
+
+.is-mobile {
+  --nav-item-size: 15px;
+  --am-blur: 28px;
+}
+.is-phone .metadata-container {
+  --metadata-background: transparent;
+  --metadata-border-color: transparent;
+  --metadata-label-width: 9em;
+  box-shadow: none;
+}
+.theme-light.is-phone .metadata-content {
+  background-color: var(--am-recess);
+  box-shadow: var(--am-rim), 0 0 0 1px var(--am-hairline);
+}
+.is-mobile .nav-file-title,
+.is-mobile .nav-folder-title,
+.is-mobile .tree-item-self {
+  min-height: 36px;
+  align-items: center;
+}
+.is-mobile .mobile-navbar,
+.is-mobile .mobile-toolbar {
+  background-color: var(--am-glass-fill);
+  -webkit-backdrop-filter: var(--am-glass-filter);
+  backdrop-filter: var(--am-glass-filter);
+  border-top: 1px solid var(--am-glass-edge);
+  box-shadow: var(--am-rim);
+}
+.is-floating-nav .mobile-navbar {
+  border: 1px solid var(--am-glass-edge);
+  box-shadow: var(--am-glass-shadow);
+}
+.is-mobile .workspace-drawer {
+  background-color: var(--am-glass-fill-strong);
+  -webkit-backdrop-filter: var(--am-glass-filter);
+  backdrop-filter: var(--am-glass-filter);
+  border-color: var(--am-glass-edge);
+}
+.is-mobile .workspace-drawer .workspace-drawer-inner,
+.is-mobile .workspace-drawer .workspace-leaf-content,
+.is-mobile .workspace-drawer .view-content {
+  background-color: transparent;
+}
+.theme-light.is-mobile .workspace-split.mod-root .view-header {
+  background-color: var(--am-glass-fill);
+}
+.is-phone .markdown-source-view.mod-cm6 .cm-scroller,
+.is-phone .markdown-preview-view {
+  padding-top: 16px;
+}
+.is-phone {
+  --inline-title-size: 1.8em;
+  --h1-size: 1.55em;
+  --h2-size: 1.3em;
+}
+.is-tablet .workspace-split.mod-root .workspace-tab-container {
+  border-top: none;
+}
+
+/* 15. Accessibility ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    --am-fast: 0ms;
+    --am-mid: 0ms;
+    --am-slow: 0ms;
+  }
+  button:active:not(:disabled),
+  input[type="checkbox"]:active {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .theme-dark {
+    --am-text-muted: hsl(var(--am-hue) calc(12% * var(--am-k)) 80%);
+    --am-text-faint: hsl(var(--am-hue) calc(9% * var(--am-k)) 68%);
+    --am-hairline: hsl(var(--am-hue) calc(30% * var(--am-k)) 85% / 0.22);
+    --am-glass-fill: var(--am-raised);
+    --am-glass-fill-strong: var(--am-raised);
+  }
+  .theme-light {
+    --am-text-muted: hsl(var(--am-hue) calc(10% * var(--am-k)) 26%);
+    --am-text-faint: hsl(var(--am-hue) calc(8% * var(--am-k)) 36%);
+    --am-hairline: hsl(var(--am-hue) calc(25% * var(--am-k)) 20% / 0.24);
+    --am-glass-fill: var(--am-raised);
+    --am-glass-fill-strong: var(--am-raised);
+  }
+}
+
+@media print {
+  body {
+    --background-primary: #ffffff;
+    --text-normal: #111111;
+  }
+  .callout,
+  .metadata-container,
+  .markdown-rendered pre {
+    box-shadow: none;
+  }
+}

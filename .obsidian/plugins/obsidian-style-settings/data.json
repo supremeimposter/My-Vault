@@ -895,7 +895,15 @@
   "neoppuccin-theme-settings@@neoppuccin-theme-light": "ctp-notion-light",
   "neoppuccin-theme-settings@@neoppuccin-light-theme-accents": "none",
   "halftone@@hf-checkbox": "hf-checkbox-tick",
-  "folio-and-rag@@folio-paper-stock": "folio-stock-vellum",
+  "folio-and-rag@@folio-paper-stock": "folio-stock-cotton",
   "folio-and-rag@@folio-accent-preset": "folio-accent-terracotta",
-  "folio-and-rag@@folio-font-pairing": "folio-font-system"
+  "nemo-theme-settings@@nemo-hide-folder-dots": false,
+  "ametrine@@am-preset": "am-preset-emerald",
+  "folio-and-rag@@folio-paper-grain": true,
+  "enough-light@@el-light-palette": "el-light-sage",
+  "enough-light@@el-ombre-page": false,
+  "saga@@saga-colourful-headings": true,
+  "prismatica@@pz-colorful-frame": false,
+  "prismatica@@pz-high-contrast": false,
+  "prismatica@@pz-dark-flavor": "pz-dark-mocha"
 }
